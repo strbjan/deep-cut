@@ -1,5 +1,7 @@
 // Original, locally synthesized four-bar loop. No samples or media requests.
 const stepTime=60/85/4;
+const lightSequence=["mint","rose","violet","gold","rose","mint","gold","violet"];
+export function cabinPalette(bar,step){return lightSequence[(bar%4)*2+Number(step===10)];}
 const bass=(bar,step)=>{
  const roots=[46.25,43.65,38.89,41.20];
  const root=roots[bar%roots.length];
@@ -12,10 +14,12 @@ const bass=(bar,step)=>{
 export function bindBeat(button,stage){
  const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;
  if(!button||!Audio){if(button)button.hidden=true;return;}
+ const motion=globalThis.matchMedia("(prefers-reduced-motion: reduce)");
  let ctx=null,bus=null,noise=null,userEnabled=false,timer=0,frame=0,beatEvents=[],next=0,tickIndex=0;
  const stopTimers=()=>{
   clearInterval(timer);cancelAnimationFrame(frame);timer=frame=0;beatEvents=[];
   stage.classList.remove("beat-pulse");
+  delete stage.dataset.beatPalette;
  };
  function setup(){
   ctx=new Audio();
@@ -59,7 +63,7 @@ export function bindBeat(button,stage){
    if(note){
     synth(at,note,"triangle",.19,step===14?.22:.37);
     synth(at,note*2,"sine",.045,.24);
-    if(step===0||step===10)beatEvents.push(at);
+    if(step===0||step===10)beatEvents.push({at,palette:cabinPalette(bar,step)});
    }
    if(step===0||step===7){
     const root=bass(bar,0)*4;
@@ -70,10 +74,12 @@ export function bindBeat(button,stage){
  }
  function paint(){
   if(!userEnabled||document.hidden||ctx?.state!=="running"){frame=0;return;}
-  if(beatEvents[0]<=ctx.currentTime){
-   while(beatEvents[0]<=ctx.currentTime)beatEvents.shift();
-   if(!globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  if(beatEvents[0]?.at<=ctx.currentTime){
+   let beat=beatEvents.shift();
+   while(beatEvents[0]?.at<=ctx.currentTime)beat=beatEvents.shift();
+   if(!motion.matches){
     stage.classList.remove("beat-pulse");
+    stage.dataset.beatPalette=beat.palette;
     void stage.offsetHeight;
     stage.classList.add("beat-pulse");
    }
@@ -99,6 +105,7 @@ export function bindBeat(button,stage){
    button.setAttribute("aria-pressed","true");begin();
   }catch{userEnabled=false;button.setAttribute("aria-pressed","false");stopTimers();}
  });
+ button.disabled=false;
  document.addEventListener("visibilitychange",()=>{
   if(!userEnabled||!ctx)return;
   if(document.hidden){volume(.0001);stopTimers();}

@@ -141,9 +141,7 @@ body{background:var(--water-night)}
  background:linear-gradient(90deg,transparent 0 5%,#8df6d4 5% 11%,transparent 11% 15%,#8df6d4 15% 21%,transparent 21% 25%,#cfff8d 25% 31%,transparent 31% 84%,#9efbe1 84% 91%,transparent 91%)}
 @keyframes rotor{0%,100%{transform:scaleY(1)}25%{transform:scaleY(.54) skewX(15deg)}50%{transform:scaleY(.24) scaleX(.86)}75%{transform:scaleY(.63) skewX(-15deg)}}
 .beat-pulse .sub-lights{animation:hull-beat .48s ease-out}
-.dive-scene.beat-pulse .sub-beam{animation:headlight-beat .48s ease-out}
-@keyframes hull-beat{from{opacity:1;filter:brightness(1.45) drop-shadow(0 0 5px #ffe690)}to{opacity:.74}}
-@keyframes headlight-beat{from{opacity:.97}to{opacity:.68}}
+@keyframes hull-beat{0%,100%{opacity:.74}27%{opacity:.99;filter:brightness(1.2) drop-shadow(0 0 4px var(--cabin-key))}}
 .telemetry{padding-top:12px;gap:12px}
 .mission-id{align-self:start;padding:5px 8px;color:#edfff6;background:#071c2b9e;border-radius:3px;justify-self:start}
 .mission-id>p:last-child{margin:2px 0;color:#d4ede8}
@@ -225,13 +223,31 @@ body{background:var(--water-night)}
 .reward-pop[data-tier=dusty]{--reward-tone:#ffe486}
 .earned-readout{display:grid;justify-items:end;gap:3px;white-space:nowrap}
 .earned-readout small{color:#d1ede9;font:750 .7rem/1.15 var(--mono)}
-/* Warm bass light blooms through the acrylic cockpit and into the water. */
+/* Keep lights inside and just around the glass. The rest of the sea never flashes. */
+.dive-scene{--cabin-key:#71f2bb;--cabin-fill:#94d4ff}
+.dive-scene[data-beat-palette="rose"]{--cabin-key:#ff91c7;--cabin-fill:#ffd994}
+.dive-scene[data-beat-palette="violet"]{--cabin-key:#b396ff;--cabin-fill:#97dfff}
+.dive-scene[data-beat-palette="gold"]{--cabin-key:#ffe099;--cabin-fill:#ffc0bf}
 .cabin-pulse,.cabin-ray{position:absolute;pointer-events:none;opacity:0}
-.cabin-pulse{z-index:2;inset:30.6% 14.5% 37.6% 55%;background:#ffe5a0;
- clip-path:polygon(0 42%,12% 42%,12% 20%,31% 20%,31% 4%,71% 4%,71% 17%,84% 17%,84% 38%,96% 38%,96% 64%,100% 64%,100% 82%,88% 82%,88% 100%,11% 100%,11% 81%,0 81%)}
-.cabin-ray{z-index:-1;inset:37% -26% -48% 58%;background:linear-gradient(155deg,#ffe6af80,transparent 71%);
- clip-path:polygon(7% 3%,34% 3%,44% 17%,64% 30%,64% 35%,83% 49%,83% 55%,100% 73%,46% 100%,36% 77%,23% 61%,23% 48%,13% 32%)}
-.beat-pulse .cabin-pulse{animation:cabin-bass .47s ease-in-out}
-.beat-pulse .cabin-ray{animation:cabin-bloom .47s ease-in-out}
-@keyframes cabin-bass{0%,100%{opacity:0}27%{opacity:.57}}
-@keyframes cabin-bloom{0%,100%{opacity:0}27%{opacity:.67}}
+.cabin-pulse{
+ z-index:2;inset:30.6% 14.5% 37.6% 55%;
+ background:linear-gradient(90deg,var(--cabin-key) 0%,var(--cabin-key) 48%,transparent 48%,transparent 53%,var(--cabin-fill) 53%);
+ clip-path:polygon(0 42%,12% 42%,12% 20%,31% 20%,31% 4%,71% 4%,71% 17%,84% 17%,84% 38%,96% 38%,96% 64%,100% 64%,100% 82%,88% 82%,88% 100%,11% 100%,11% 81%,0 81%)
+}
+.cabin-ray{
+ z-index:-1;inset:42% -20% -74% 48%;
+ background:linear-gradient(154deg,color-mix(in srgb,var(--cabin-key) 77%,transparent),transparent 79%);
+ clip-path:polygon(18% 0,38% 0,44% 15%,53% 15%,63% 31%,70% 31%,82% 48%,90% 48%,100% 65%,71% 100%,53% 80%,46% 80%,38% 63%,31% 63%,21% 47%,14% 47%,6% 32%)
+}
+.cabin-ray-side{
+ inset:43% 18% -67% 26%;
+ background:linear-gradient(215deg,color-mix(in srgb,var(--cabin-fill) 74%,transparent),transparent 75%);
+ clip-path:polygon(72% 0,90% 0,94% 19%,82% 29%,75% 29%,70% 46%,59% 46%,50% 62%,39% 62%,31% 79%,23% 79%,11% 100%,0 77%,11% 58%,20% 58%,33% 40%,42% 40%,53% 25%,62% 25%)
+}
+.dive-scene.beat-pulse .cabin-pulse{animation:cabin-bass .72s ease-in-out}
+.dive-scene.beat-pulse .cabin-ray{animation:cabin-bloom .72s ease-in-out}
+/* Individual scale composes with the older drift transform and separate camera bank. */
+.dive-scene.beat-pulse .sub-drift{animation:pixel-idle 2.45s steps(6,end) infinite,body-bass .66s cubic-bezier(.22,.62,.44,1)}
+@keyframes cabin-bass{0%,100%{opacity:0}29%{opacity:.61}51%{opacity:.39}}
+@keyframes cabin-bloom{0%,100%{opacity:0}34%{opacity:.58}59%{opacity:.36}}
+@keyframes body-bass{0%,100%{scale:1}25%{scale:1.027 1.021}50%{scale:1.012 1.008}}
