@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="104" height="44" viewBox="0 0 104 44" shape-rendering="crispEdges">
-  <title>DEEP CUT pixel-art research submersible</title>
+  <title>DEEP CUT pixel-art DC-01 expedition submersible</title>
   <!-- All boundaries are stepped on the sprite grid. No background or baked-in light beam. -->
   <g fill="#071624">
     <!-- Aft screw, shaft, stabilizer and underslung landing skids. -->
@@ -44,9 +44,18 @@
       <path fill="#ddffdf" d="M3 3h2v1H3z"/>
     </g>
   </defs>
-  <use href="#window" x="44" y="21"/>
-  <use href="#window" x="59" y="21"/>
-  <use href="#window" x="74" y="21"/>
+  <!-- Riveted shoulder, green instrument glass and a stepped copper dive cage. -->
+  <path fill="#123545" d="M37 24h19v1H37zM37 30h18v1H37zM56 19h2v14h-2z"/>
+  <path fill="#f3c866" d="M57 18h2v3h-2zM57 33h2v2h-2z"/>
+  <path fill="#f7e28e" d="M45 32h3v1h-3zM49 32h6v1h-6zM60 33h2v1h-2z"/>
+  <use href="#window" x="61" y="21"/>
+  <use href="#window" x="75" y="21"/>
+  <path fill="#293d41" d="M42 24h2v1h-1v3h1v1h-2zM45 24h2v1h1v3h-1v1h-2zM49 27h2v1h-2zM52 24h3v5h-1v-4h-2z"/>
+  <path fill="#c77748" d="M41 35h5v2h-5zM71 35h5v2h-5zM46 39h25v2H46z"/>
+  <path fill="#ebaf68" d="M46 39h25v1H46zM41 35h4v1h-4zM72 35h4v1h-4z"/>
+  <path fill="#0c2531" d="M63 14h6v-3h4v2h4v3H63z"/>
+  <path fill="#6ba6a2" d="M68 13h3v-1h1v2h4v1h-8z"/>
+  <path fill="#87e8ae" d="M58 6h2v2h-2zM72 12h1v1h-1zM31 34h2v2h-2z"/>
   <!-- Rivets, front searchlight and aft running light. -->
   <path fill="#303e33" d="M33 20h1v1h-1zM41 19h1v1h-1zM69 19h1v1h-1zM84 21h1v1h-1zM89 25h2v2h-2zM31 30h1v1h-1zM39 33h1v1h-1zM77 33h1v1h-1z"/>
   <path fill="#528d70" d="M93 24h6v6h-6z"/>

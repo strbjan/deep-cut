@@ -22,12 +22,6 @@
   </div>
 </header>
 <main class="mission">
-  <div class="ocean-field" aria-hidden="true">
-    <div class="ocean-world"><img class="ocean-panorama" alt="" src="ocean-pixel.webp" fetchpriority="high" decoding="async"></div>
-    <div class="ocean-parallax"></div>
-    <canvas class="sea-life" id="sea-life" aria-hidden="true"></canvas>
-    <div class="stage-dark"></div>
-  </div>
   <div class="telemetry wrap">
     <div class="mission-id"><p class="label"><i></i> <span data-copy="active">TAUCHGANG AKTIV</span></p><p id="pool-size">56 PROMPTS · 6 PRO TAUCHGANG</p></div>
     <div class="run-settings">
@@ -44,17 +38,29 @@
     </div>
     <div class="session"><span class="label" data-copy="depth">TAUCHTIEFE</span><strong id="score">0</strong><span> m</span><span id="point-score" class="points-readout">0 Punkte</span></div>
   </div>
-  <div class="dive-scene" id="dive-scene" aria-hidden="true">
+  <div class="dive-scene" id="dive-scene">
+  <div class="ocean-field" aria-hidden="true">
+    <div class="ocean-world"><img class="ocean-panorama" alt="" src="ocean-pixel.webp" fetchpriority="high" decoding="async"></div>
+    <div class="ocean-parallax"></div>
+    <canvas class="sea-life" id="sea-life" aria-hidden="true"></canvas>
+    <div class="stage-dark"></div>
+  </div>
     <div class="sonar-grid"></div>
-    <div class="depth-scale"><div id="depth-scale" class="depth-ruler"></div></div>
-    <div class="sub">
+    <div class="depth-crosshair"></div>
+    <div class="depth-scale" aria-hidden="true"><div id="depth-scale" class="depth-ruler"></div></div>
+    <div class="sub" aria-hidden="true">
       <div class="sub-body">
         <div class="sub-drift">
           <div class="sub-beam"></div>
+          <div class="sub-sonar"></div>
           <div class="sub-exhaust"><i></i><i></i><i></i><i></i></div>
           <img class="sub-sprite" src="sub-pixel.svg" width="104" height="44" alt="" decoding="async">
         </div>
       </div>
+    </div>
+    <div class="scene-controls" id="scene-controls" hidden>
+      <span class="scene-gain" id="scene-gain" aria-hidden="true"></span>
+      <button type="button" class="primary next" id="next" aria-describedby="earned">Nächste Runde</button>
     </div>
   </div>
   <div class="prompt-stage wrap">
@@ -71,7 +77,6 @@
         <p id="feedback" aria-live="polite" hidden></p>
         <section id="reveal" aria-labelledby="result-title" hidden>
           <div class="reveal-head"><div><p class="label" id="tier">DEEP CUT</p><h3 id="result-title"></h3><div id="result-meta"></div></div><strong id="earned"></strong></div>
-          <button type="button" class="primary next" id="next">Nächste Runde</button>
         </section>
       </div>
     </section>

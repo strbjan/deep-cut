@@ -7,7 +7,7 @@ import {startSeaLife} from "./pixel-life.js";
 
 const $=id=>document.getElementById(id);
 const factFeed=createFactFeed(depthFacts);
-const stage=document.querySelector(".mission");
+const stage=$("dive-scene");
 if(typeof ResizeObserver==="function"){
  const updateViewport=()=>stage.style.setProperty("--scene-height",stage.clientHeight+"px");
  new ResizeObserver(updateViewport).observe(stage);updateViewport();
@@ -70,7 +70,7 @@ function progress(){
  const score=resultScore(), depth=score*10, ratio=Math.min(1,score/(rounds.length*100));
  $("score").textContent=number(depth);$("point-score").textContent=t().points(score);
  stage.style.setProperty("--dive",ratio);stage.style.setProperty("--darken",depth/10000*.29);
- steer(depth,rounds.length*1000);
+ steer(depth,rounds.length*1000,results.filter(({score})=>score>0).length);
  $("dive-zone").textContent=t()[oceanZone(depth)];
  factFeed.advance(depth);renderFact();
  $("progress").replaceChildren(...rounds.map((_,i)=>{const n=document.createElement("li");n.textContent=pad(i+1);n.dataset.state=i<results.length?"done":i===round&&!finished?"current":"later";if(n.dataset.state==="current")n.setAttribute("aria-current","step");return n;}));
@@ -97,7 +97,7 @@ function floatIn(panel){
 function draw(){
  pending=consume(pending,rounds[round].id);persistBag();
  $("guess").value="";$("guess").disabled=false;$("submit").disabled=false;
- $("skip").disabled=false;$("hint").disabled=false;$("reveal").hidden=true;$("guess-form").hidden=false;
+ $("skip").disabled=false;$("hint").disabled=false;$("reveal").hidden=true;const sceneControls=$("scene-controls");if(sceneControls)sceneControls.hidden=true;$("guess-form").hidden=false;
  hinted=false;writeFeedback();updateQuestion();progress();updateMode();floatIn($("play"));
 }
 function renderReveal(r){
@@ -112,6 +112,7 @@ function renderReveal(r){
   $("result-meta").textContent=displayAnswer(deep)+" ("+t().points(deep.points)+")";
  }
  $("earned").textContent="+"+number(r.score*10)+" m";
+ const gain=$("scene-gain");if(gain)gain.textContent=$("earned").textContent;
 }
 function record(a){
  if(results.length!==round||finished)return;
@@ -119,7 +120,12 @@ function record(a){
  const r={answer:a,score,hinted};
  results.push(r);progress();updateMode();writeFeedback();
  $("guess").disabled=true;$("submit").disabled=true;$("skip").disabled=true;$("hint").disabled=true;
- $("guess-form").hidden=true;$("reveal").hidden=false;renderReveal(r);$("next").focus();
+ $("guess-form").hidden=true;$("reveal").hidden=false;renderReveal(r);
+ const controls=$("scene-controls");if(controls)controls.hidden=false;
+ // Keep the entire sequence in view after submitting from the quiz below it.
+ const frame=stage.getBoundingClientRect?.();
+ if(frame&&(frame.top<0||frame.bottom>window.innerHeight))stage.scrollIntoView({block:"start",behavior:"instant"});
+ $("next").focus({preventScroll:true});
 }
 function renderFinish(){
  $("finish-score").textContent=number(resultScore()*10)+" m "+t().finishDepth+" · "+t().points(resultScore());
@@ -130,7 +136,7 @@ function renderFinish(){
  }));
 }
 function end(){
- finished=true;$("play").hidden=true;$("finish").hidden=false;progress();updateMode();renderFinish();
+ finished=true;const controls=$("scene-controls");if(controls)controls.hidden=true;$("play").hidden=true;$("finish").hidden=false;progress();updateMode();renderFinish();
  floatIn($("finish"));$("finish-title").tabIndex=-1;$("finish-title").focus();
 }
 function shareText(){

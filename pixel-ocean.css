@@ -46,3 +46,81 @@
  .run-settings .dive-length label{font-size:.72rem;padding:6px 7px}
 }
 @media(max-width:390px){.mission{--track-top:115px}}
+
+/* Periscope view: the frame stays still while the water column scrolls behind the craft. */
+.mission{grid-template-rows:auto auto 1fr auto}
+.dive-scene{
+  --camera-travel:0;--scene-height:420px;--craft-x:50%;--craft-y:49%;--travel-ms:1700ms;
+  position:relative;inset:auto;z-index:0;isolation:isolate;overflow:hidden;
+  width:100%;height:clamp(300px,49svh,575px);margin-top:13px;
+  border-block:1px solid #78c0d452;
+  background:#0a1a33;
+}
+.dive-scene .ocean-field{z-index:-3}
+.dive-scene .ocean-world{
+  inset:0 -4% auto;height:calc(var(--scene-height) * 15.4);
+  transform:translate(calc(var(--voyage-side,0) * -4%),calc(var(--scene-height) * (-.55 - var(--camera-travel))));
+  transition:transform var(--travel-ms) cubic-bezier(.36,.06,.22,1);
+}
+.dive-scene .ocean-panorama{object-position:55% top}
+.dive-scene .ocean-parallax{
+  inset:0;z-index:1;opacity:.44;mix-blend-mode:screen;
+  background-image:
+    radial-gradient(ellipse,#d8ffdf99 0 1px,transparent 1.7px),
+    radial-gradient(ellipse,#9be3fb77 0 1px,transparent 1.8px),
+    repeating-linear-gradient(0deg,#a4e7ef30 0 1px,transparent 1px 147px);
+  background-size:151px 137px,267px 247px,100% 147px;
+  background-position:0 calc(var(--camera-travel) * var(--scene-height) * -1.32),
+    29px calc(-17px + var(--camera-travel) * var(--scene-height) * -.84),
+    0 calc(var(--camera-travel) * var(--scene-height) * -1.25);
+  transform:none;transition:background-position var(--travel-ms) cubic-bezier(.36,.06,.22,1);
+}
+.dive-scene .stage-dark{
+  background:linear-gradient(180deg,#06162ca0 0%,transparent 23%,transparent 71%,#041121bb 100%);
+}
+.dive-scene .sonar-grid{
+  inset:5% clamp(20px,4vw,85px);border-inline:1px solid #b0e9e677;
+  background:none;mask-image:linear-gradient(transparent,black 27%,black 73%,transparent)
+}
+.depth-crosshair{
+  position:absolute;top:var(--craft-y);left:3%;right:3%;
+  border-top:1px dashed #c3f7de60;mask-image:linear-gradient(90deg,black,transparent 35%,transparent 65%,black);
+}
+.dive-scene .depth-scale{inset:0 clamp(12px,4vw,74px) 0 auto;--tick-scale:.105%;width:108px}
+.dive-scene .depth-ruler{transition-duration:var(--travel-ms);transition-timing-function:cubic-bezier(.36,.06,.22,1)}
+.dive-scene .depth-ruler span::after{border-color:#c3f7debf}
+.dive-scene .sub{width:clamp(200px,23vw,358px)}
+.dive-scene .sub-beam{opacity:.80;inset:12% -70% -42% 88%}
+.sub-sonar{
+  position:absolute;left:77%;top:70%;width:11%;aspect-ratio:1;
+  border:1px solid #acffdb;box-shadow:0 0 0 2px #65eadb39;
+  transform-origin:center;z-index:-1;animation:sonar-scan 4s steps(18,end) infinite
+}
+@keyframes sonar-scan{0%{transform:scale(.3);opacity:0}13%{opacity:.62}67%,100%{transform:scale(4.6);opacity:0}}
+.mission .prompt-stage{align-content:start;justify-items:center;padding:clamp(12px,2.4vw,28px) 0 12px}
+.mission .prompt-stage>.panel{width:min(100%,850px)}
+.mission .prompt-stage .panel h2{max-width:28ch;font-size:clamp(1.7rem,3.8vw,3.25rem)}
+.mission .bottom-instruments{display:flex;flex-direction:column;align-items:stretch;width:min(calc(100% - 30px),850px)}
+.mission .bottom-instruments .fact-card{position:static;align-self:flex-end}
+@media(max-width:730px){
+ .dive-scene{height:clamp(230px,36svh,342px);margin-top:7px}
+ .dive-scene .ocean-world{inset-inline:-25%}
+ .dive-scene .ocean-panorama{object-position:57% top}
+ .dive-scene .sub{width:clamp(150px,38vw,245px)}
+ .dive-scene .depth-scale{inset-inline-end:7px;width:62px;--tick-scale:.112%;font-size:.62rem}
+ .dive-scene .depth-ruler span::after{width:12px}
+ .dive-scene .depth-ruler span.minor::after{width:5px}
+}
+.scene-controls:not([hidden]){
+  position:absolute;inset:auto 0 0;display:flex;justify-content:center;align-items:center;gap:12px;
+  padding:12px 14px;background:linear-gradient(transparent,#071a2ad9);
+}
+.scene-gain{
+  color:#e4ffb4;padding:9px 10px;background:#071a2a;border:1px solid #a8eab987;border-radius:4px;
+  font:750 .8rem/1 var(--mono);white-space:nowrap
+}
+.scene-controls .next{pointer-events:auto;margin:0;min-height:44px}
+@media(min-width:731px){
+ .dive-scene{height:clamp(290px,43svh,575px)}
+ .mission .prompt-stage .panel h2{font-size:clamp(1.7rem,3.4vw,2.7rem)}
+}

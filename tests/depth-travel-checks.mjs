@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {createFactFeed,shipPose,travelFrames,oceanZone,makeShipController} from "../depth-travel.js";
+import {createFactFeed,shipPose,travelFrames,oceanZone,makeShipController,cameraTravel} from "../depth-travel.js";
 import {depthFacts} from "../depth-facts-data.js";
 
 assert.ok(depthFacts.length>=16);
@@ -28,13 +28,16 @@ assert.equal(oceanZone(6000),"hadal");
 const frames=travelFrames(250,1100,6000);
 assert.deepEqual(frames[0],shipPose(250,6000));
 assert.deepEqual(frames.at(-1),shipPose(1100,6000));assert.equal(frames.length,9);
-assert.ok(frames.every((x,i)=>i===0||x.y>frames[i-1].y));
+assert.ok(frames.every(p=>Math.abs(p.y-49)<1.61),"craft stays near center");
+assert.ok(cameraTravel(180,1)>.55,"even a shallow scored dive moves at least half the viewport");
+assert.ok(cameraTravel(600,1)>.96,"a 60-point dive travels about a full viewport");
+assert.ok(cameraTravel(10000,10)+.55+1<15.4,"illustrated column still covers the frame at maximum depth");
 for(const maximum of [6000,10000]){
  const poses=Array.from({length:maximum/100+1},(_,i)=>shipPose(i*100,maximum));
  const x=poses.map(p=>p.x);
  assert.ok(Math.max(...x)-Math.min(...x)<4.4,"craft must stay in a narrow lane");
- assert.ok(poses.every((p,i)=>!i||p.y>poses[i-1].y),"craft descends every scored increment");
- assert.ok(poses.every((p,i)=>!i||Math.abs(p.x-poses[i-1].x)<(p.y-poses[i-1].y)),"vertical motion dominates lateral motion");
+ assert.ok(poses.every((p,i)=>!i||p.camera>poses[i-1].camera),"camera advances every scored increment");
+ assert.ok(poses.every(p=>Math.abs(p.y-49)<1.61));
  assert.ok(poses.every(p=>p.turn===0&&Math.abs(p.bank)<=6),"hover without turning or banking sharply");
  assert.ok(x.some((v,i)=>i>0&&v>x[i-1])&&x.some((v,i)=>i>0&&v<x[i-1]),"tiny lateral hover goes both ways");
 }
@@ -47,11 +50,12 @@ globalThis.getComputedStyle=()=>({left:"100px",top:"10px"});
 const ship={parentElement:{clientWidth:400,clientHeight:250},animate:(frames)=>{framesA.push(frames);return {cancel(){}}}};
 const shipBody={animate:(frames)=>{framesB.push(frames);return {cancel(){}}}};
 const steer=makeShipController({style:{setProperty:(k,v)=>{changes[k]=v}}},ship,shipBody);
-steer(0,6000);steer(530,6000);
+steer(0,6000);steer(530,6000,1);
 assert.equal(framesA[0][0].left,"25%");assert.equal(framesA[0][0].top,"4%");
 assert.notEqual(framesA[0][0].left,framesA[0].at(-1).left);
 assert.notEqual(framesA[0][0].top,framesA[0].at(-1).top);
-assert.equal(framesA[0].length,framesB[0].length);assert.equal(changes["--voyage"],.053);
-steer(530,6000);assert.equal(framesA.length,1,"language changes or skips must not replay the animation");
-window.matchMedia=()=>({matches:true});steer(1000,6000);assert.equal(framesA.length,1);assert.equal(changes["--voyage"],.1);
+assert.equal(framesB[0][1].transform,"rotateZ(15deg)");assert.equal(changes["--voyage"],.053);
+assert.equal(changes["--camera-travel"],cameraTravel(530,1));
+steer(530,6000,1);assert.equal(framesA.length,1,"language changes or skips must not replay the animation");
+window.matchMedia=()=>({matches:true});steer(1000,6000,2);assert.equal(framesA.length,1);assert.equal(changes["--voyage"],.1);
 console.log("Mostly vertical hover, camera travel, depth bands, sourced fact coverage, reset and reduced motion verified.");
