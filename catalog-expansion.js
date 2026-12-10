@@ -1,4 +1,5 @@
 import {compileVolumeTwo,volumeTitleChecks} from "./catalog-volume-two.js";
+import {individualVocals,individualAliases} from "./catalog-recording-vocals.js";
 // Distinct prompt types use explicit discographies and song credits. Free-form
 // year and discography categories can still be checked in Wikidata.
 const read = raw => raw.trim().split("\n").map(line => line.split("|"));
@@ -158,7 +159,7 @@ const actAnswer=(name, detail="",year="")=>{
  "Soulja Boy Tell'em":["Soulja Boy","Soulja Boy Tell Em"],
  "JID":["J.I.D."]
  }[name]||[];
- return {title:name,artist:detail,year,aliases:[...split(known?.[1]),...extra]};
+ return {title:name,artist:detail,year,aliases:[...new Set([...split(known?.[1]),...extra,...(individualAliases[name]||[])])]};
 };
 const prompt = (id,family,open,kind,de,en,base,online)=>({
  id,family,open,
@@ -199,12 +200,14 @@ const performerPoints = {
  "Scenario": {"Leaders of the New School": 58},
 };
 const tracks=trackCredits.map(([title,credits,year,aliases],i)=>{
- // The first listed act is the lead; the others perform on the specified recording.
- const performers=split(credits);
+ // Keep the billed group and add only verified voices on this recording.
+ const billed=split(credits);
+ const vocals=individualVocals[title]||{};
+ const performers=[...new Set([...billed,...Object.keys(vocals)])];
  return prompt("catalog-track-credit-"+slug(title),"track-credit",i<37,"act",
- ["SONGS · CREDITS",`Wer ist auf „${title}“ zu hören?`,`Nenne einen Rap- oder Gesangs-Act der Originalversion (${year}); Produzenten ohne hörbaren Beitrag zählen nicht.`,`Der gesuchte Name beginnt zum Beispiel mit „${performers[0].slice(0,1)}“.`],
- ["SONGS · CREDITS",`Who performs on “${title}”?`,`Name a credited rapper or singer on the original recording (${year}), not a producer who doesn’t perform on it.`,`One performer’s name starts with “${performers[0].slice(0,1)}”.`],
- performers.map((p,index)=>({...actAnswer(p,title,year),points:index===0?27:(performerPoints[title]?.[p]??48)})));
+ ["SONGS · CREDITS",`Wer ist auf „${title}“ zu hören?`,`Nenne eine Stimme der Originalversion (${year}) oder den auftretenden Act. Nur weil jemand Mitglied ist oder produziert, zählt der Name nicht.`,`Der gesuchte Name beginnt zum Beispiel mit „${performers[0].slice(0,1)}“.`],
+ ["SONGS · CREDITS",`Who performs on “${title}”?`,`Name a voice heard on the original recording (${year}) or the billed performing act. Group membership or production alone doesn’t count.`,`One performer’s name starts with “${performers[0].slice(0,1)}”.`],
+ performers.map((p,index)=>({...actAnswer(p,title,year),points:index===0?27:(performerPoints[title]?.[p]??vocals[p]??48)})));
 });
 const duoTitles = [
  ["Kendrick Lamar","To Pimp a Butterfly","DAMN."],

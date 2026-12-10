@@ -120,3 +120,21 @@ for(const q of volume.filter(q=>q.family==="title-vocabulary")){
  assert.ok(q.answers.every(a=>a.title.toLowerCase().split(/[^a-z]+/).includes(q.id.split("-").at(-1))));
 }
 console.log("490 additional bilingual prompts, six families, representative release facts and legacy bags verified.");
+
+const recording=(name)=>credits.find(q=>q.prompt.includes(name)).answers;
+const msJackson=recording("Ms. Jackson");
+assert.deepEqual(msJackson.map(a=>[a.title,a.points]),[["OutKast",27],["Big Boi",27],["André 3000",27]]);
+assert.ok(msJackson.find(a=>a.title==="André 3000").aliases.includes("Andre 3000"));
+assert.ok(!msJackson.some(a=>a.title==="Sleepy Brown"));
+assert.ok(recording("Sabotage").some(a=>a.title==="Ad-Rock"));
+assert.ok(!recording("Sabotage").some(a=>a.title==="Mike D"||a.title==="MCA"));
+assert.ok(recording("Scenario").some(a=>a.title==="Dinco D"));
+assert.ok(!recording("Scenario").some(a=>a.title==="Jarobi White"||a.title==="Cut Monitor Milo"));
+assert.ok(recording("Ante Up").some(a=>a.title==="Billy Danze"));
+assert.ok(!recording("Ante Up").some(a=>a.title==="Busta Rhymes"));
+assert.ok(recording("Mass Appeal").some(a=>a.title==="Guru"));
+assert.ok(!recording("Mass Appeal").some(a=>a.title==="DJ Premier"));
+const creditedCollab=volume.find(q=>q.id==="catalog-v3-act-freddie-gibbs-madlib-pinata");
+assert.equal(creditedCollab.answers[0].title,"Freddie Gibbs & Madlib");
+assert.ok(!creditedCollab.answers[0].aliases.includes("Madlib"));
+console.log("Track-specific voices are accepted, producer-only/unheard members are excluded, and billed-act questions stay exact.");

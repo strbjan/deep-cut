@@ -14,3 +14,6 @@ Selected checks:
 - [Souls of Mischief artist roster](https://www.soulsofmischief.com/team-1) and [the label-served original](https://www.youtube.com/watch?v=4Z0TeaTzo_U) were used together, not a lineup alone.
 
 Every answer to an open-ended year/title/artist question that is not in the local answer set uses the existing bounded Wikidata verifier where one is supported. Single-fact questions have an explicit, version-specific answer set and normalizations. No live lookup is needed to play those rounds.
+- [Original Rapper's Delight pressing in the Museum of Pop Culture](https://mopop.emuseum.com/objects/99755/rappers-delight-long-version--rappers-delight-short-ve) specifies the three performing members.
+- [Official Rosa Parks](https://www.youtube.com/watch?v=oGT9W_Hqzrk) and [B.O.B.](https://www.youtube.com/watch?v=3tPGWd0m4v0) recordings are separate versions with their own credits.
+- [Official Sabotage credits](https://music.apple.com/mu/song/724771987) distinguish vocal performance from instrument credits.

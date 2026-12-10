@@ -36,7 +36,8 @@ globalThis.window={matchMedia:()=>({matches:true})};
 const cream=pool.find(q=>q.copy?.de.prompt==="Wer ist auf „C.R.E.A.M.“ zu hören?");
 assert.ok(cream);
 assert.deepEqual(cream.answers.map(a=>a.title),["Wu-Tang Clan","Method Man","Raekwon","Inspectah Deck","Buddha Monk"]);
-const memory=new Map([[legacyBagKey("open"),JSON.stringify(["title-the",cream.id,...pool.filter(q=>q.id!=="title-the"&&q.id!==cream.id&&q.catalogRelease!==3).map(q=>q.id)])]]);
+const jackson=pool.find(q=>q.id==="catalog-track-credit-ms-jackson");
+const memory=new Map([[legacyBagKey("open"),JSON.stringify(["title-the",cream.id,jackson.id,...pool.filter(q=>q.id!=="title-the"&&q.id!==cream.id&&q.id!==jackson.id&&q.catalogRelease!==3).map(q=>q.id)])]]);
 
 globalThis.localStorage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};
 await import("../game.js");
@@ -79,8 +80,14 @@ assert.equal(element("reward-pop").dataset.tier,"solid");
 setLang("en");
 assert.equal(element("reward-score").textContent,"+60 points");
 activate("next","click");
-for(let n=3;n<=6;n++){activate("skip","click");activate("next","click");}
+assert.match(element("prompt").textContent,/Ms\. Jackson/);
+element("guess").value="andre 3k";
+await activate("guess-form","submit",{preventDefault(){}});
+assert.equal(element("result-title").textContent,"André 3000");
+assert.equal(element("earned-points").textContent,"+27 points");
+activate("next","click");
+for(let n=4;n<=6;n++){activate("skip","click");activate("next","click");}
 assert.equal(element("tracklist").children.length,6);
-assert.match(element("finish-score").textContent,/87 points/);
-assert.equal(element("tracklist").children[2].children[0].children[0].textContent,"Skipped");
+assert.match(element("finish-score").textContent,/114 points/);
+assert.equal(element("tracklist").children[3].children[0].children[0].textContent,"Skipped");
 console.log(pool.length+" DE/EN questions covered; switching preserves prompt, bag, input and hint; Pablo scores, results translate.");
