@@ -1,0 +1,141 @@
+const fishA=[
+ "   hh          ",
+ "  hhl    mm    ",
+ "   lm   mhhmm  ",
+ "   mlmmmhhlmhmm",
+ "   mmmllmmmlmlg",
+ "   lm   mmmmm  ",
+ "  mml     m    ",
+ "   mm          "
+];
+const fishB=[
+ "         m     ",
+ "   m    mhhm   ",
+ "   lmm mmhmmhm ",
+ "   mmmmhhlmhmml",
+ "   lmmllmmlmlmg",
+ "   mmm  mmmlmm ",
+ "   m     mmm   ",
+ "          m    "
+];
+const jellyA=[
+ "    mmmmm    ",
+ "  mmhhhhhmm  ",
+ " mlmhhhhhlmm ",
+ "mhlmmmmmmllhm",
+ "mmmmlllllmmmm",
+ " l m l m l l ",
+ " l   m m l   ",
+ "  l  m l   l ",
+ "  l m    l   ",
+ "    l  l     "
+];
+const jellyB=[
+ "    mmmmm    ",
+ "  mmhhhhhmm  ",
+ " mlmhhhhhlmm ",
+ "mhlmmmmmmllhm",
+ "mmmmlllllmmmm",
+ "  l m l m l  ",
+ "  l m   l  l ",
+ " l   m l   l ",
+ "     m   l   ",
+ "   l         "
+];
+const palettes={
+ shoal:{m:"#62c9d6",h:"#b9f4e3",l:"#216c94",g:"#0b355c"},
+ reef:{m:"#ed956d",h:"#ffcf9c",l:"#854b74",g:"#132b56"},
+ deep:{m:"#4671a8",h:"#81a8dc",l:"#1c355d",g:"#aaf7bd"},
+ jelly:{m:"#887fce",h:"#bbd0fd",l:"#7192c1",g:"#d2fffb"}
+};
+const fract=x=>x-Math.floor(x);
+const rand=(i,phase=0)=>fract(Math.sin(i*81.419+phase*37.81)*81328.378);
+const wrap=(n,len)=>((n%len)+len)%len;
+function drawSprite(ctx,rows,palette,x,y,scale,flip=false){
+ x=Math.round(x);y=Math.round(y);
+ for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){
+  const color=palette[rows[j][i]];if(!color)continue;
+  ctx.fillStyle=color;
+  ctx.fillRect(x+(flip?rows[j].length-1-i:i)*scale,y+j*scale,scale,scale);
+ }
+}
+
+export function paintSeaLife(ctx,w,h,seconds=0,zone="surface",waterline=0){
+ ctx.clearRect(0,0,w,h);
+ const top=Math.max(0,Math.min(h,Math.round(waterline)));
+ const waterHeight=h-top;
+ if(waterHeight<12)return;
+ const shallow=zone==="surface"||zone==="light", twilight=zone==="twilight";
+ const deep=!shallow&&!twilight;
+ const groups=shallow?7:twilight?5:3;
+ for(let group=0;group<groups;group++){
+  const reverse=group%2===1,scale=group%4===0&&w>=310?2:1;
+  const speed=(group%3+3)*(reverse?-.84:1);
+  const x=wrap(w*(.58+group*.177)+seconds*speed,w+120)-48;
+  const y=Math.max(top,top+waterHeight*(.10+group*.105)+Math.sin(seconds*.60+group)*3);
+  const n=deep?3:group%3+4;
+  for(let i=0;i<n;i++){
+   const shift=reverse?1:-1;
+   const body=Math.floor(seconds*5+i+group)%3===1?fishB:fishA;
+   const palette=palettes[deep?"deep":group%4===0?"reef":"shoal"];
+   ctx.globalAlpha=deep?.63:group%3===0?.81:.61;
+   drawSprite(ctx,body,palette,x+shift*(i*11+rand(i,group)*12),y+rand(i,group*2)*22,scale,reverse);
+  }
+ }
+ if(!shallow){
+  for(let i=0;i<(deep?5:4);i++){
+   const pulse=Math.sin(seconds*.75+i*2);
+   const x=w*(.59+(i%3)*.131)+Math.sin(seconds*.58+i)*8;
+   const y=top+wrap(waterHeight*(.16+i*.172)-seconds*(1.1+i*.27),waterHeight);
+   ctx.globalAlpha=(deep?.63:.76)+pulse*.13;
+   drawSprite(ctx,pulse>0?jellyA:jellyB,palettes.jelly,x,y,(w>=330&&i%3===0)?2:1);
+  }
+ }
+ // Sparse rising pixels and short glints, independent of the illustrated scroll.
+ for(let i=1;i<=29;i++){
+  const alpha=(Math.sin(seconds*1.35+i*2)+1)*.5;
+  ctx.globalAlpha=(deep?.20:.13)+alpha*(deep?.44:.37);
+  ctx.fillStyle=deep?(i%4===0?"#cec0ff":"#80ecd5"):"#c4fcec";
+  const x=wrap(rand(i,5)*w+Math.sin(seconds*.52+i)*3,w);
+  const y=top+wrap(rand(i,6)*waterHeight-seconds*(i%3+1)*1.5,waterHeight);
+  ctx.fillRect(Math.floor(x),Math.floor(y),i%7===0?2:1,i%13===0?2:1);
+ }
+ ctx.globalAlpha=1;
+}
+
+export function startSeaLife(canvas,zone){
+ if(!canvas?.getContext||typeof window.requestAnimationFrame!=="function")return;
+ const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
+ const world=canvas.parentElement?.querySelector(".ocean-world");
+ const media=window.matchMedia("(prefers-reduced-motion: reduce)");
+ let frame=0,lastPaint=-Infinity,origin=performance.now();
+ function size(){
+  const {clientWidth:w,clientHeight:h}=canvas;if(!w||!h)return false;
+  const width=Math.max(152,Math.min(450,Math.round(w/2.9)));
+  const height=Math.round(h*width/w);
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+  ctx.imageSmoothingEnabled=false;
+  return true;
+ }
+ function paint(t){
+  if(!size())return;
+  const frame=canvas.getBoundingClientRect(), scene=world?.getBoundingClientRect();
+  const waterline=scene&&frame.height?(scene.top-frame.top+scene.height*.059)*canvas.height/frame.height:0;
+  paintSeaLife(ctx,canvas.width,canvas.height,t,zone(),waterline);
+ }
+ function tick(now){
+  frame=0;
+  if(media.matches||document.hidden)return;
+  if(now-lastPaint>=70){lastPaint=now;paint((now-origin)/1000);}
+  frame=window.requestAnimationFrame(tick);
+ }
+ function sync(){
+  if(frame){window.cancelAnimationFrame(frame);frame=0;}
+  if(media.matches||document.hidden){paint(0);return;}
+  lastPaint=-Infinity;frame=window.requestAnimationFrame(tick);
+ }
+ if(typeof ResizeObserver==="function")new ResizeObserver(()=>paint(media.matches?0:(performance.now()-origin)/1000)).observe(canvas);
+ media.addEventListener?.("change",sync);
+ document.addEventListener("visibilitychange",sync);
+ sync();
+}

@@ -1,0 +1,94 @@
+/* A scrolling water column behind a stationary question panel. */
+.mission{--voyage:0;--voyage-side:0;--craft-x:48%;--craft-y:4%}
+.ocean-world{
+ inset:0 -4% -186%;
+ display:block;
+ background:#030a18;
+ transform:translate(calc(var(--voyage-side) * -6%),calc(var(--voyage) * -64.8%));
+ transition:transform 2.45s cubic-bezier(.19,.62,.27,1)
+}
+.ocean-world::before,.ocean-world::after{content:"";position:absolute;inset:0;pointer-events:none}
+.ocean-world::before{height:39%;background:url(ocean.svg) center top / cover no-repeat;z-index:1;mask-image:linear-gradient(black 66%,transparent)}
+.ocean-world::after{top:26%;background:url(deep-sea.svg) center center / cover no-repeat}
+.surface-ripples{z-index:2;height:25%;opacity:.8}.light-shafts{z-index:2;bottom:67%;opacity:.75}
+.dive-scene{left:49%;bottom:clamp(135px,17vh,178px)}
+.depth-line{display:none}
+.sub{left:var(--craft-x);top:var(--craft-y);transition:none;perspective:430px}
+.sub-body{position:relative;transform-origin:50% 50%;transform:rotateZ(var(--craft-bank,0deg)) rotateY(var(--craft-turn,0deg));will-change:transform}
+.bottom-instruments{position:relative;z-index:0;display:grid;grid-template-columns:1fr minmax(0,1.08fr);align-items:end;column-gap:18px;padding-bottom:15px}
+.bottom-instruments .dive-dock{grid-column:1/-1;padding:0;gap:12px}
+.fact-card{grid-column:2;justify-self:end;width:min(100%,385px);margin-bottom:10px;padding:8px 11px 9px;border:1px solid #6cc9ba77;border-radius:6px;background:#051a2beb;color:#ecfdf5;box-shadow:0 6px 21px #0108177d;min-width:0}
+.fact-label{margin:0;color:#a8eac4;font:780 .69rem var(--mono);letter-spacing:.065em;text-transform:uppercase}
+#fact-text{margin:3px 0 0;font-size:.86rem;line-height:1.35}
+#fact-source{color:#a7d2d7;font:690 .68rem var(--mono);text-underline-offset:2px}
+@media(min-width:731px){
+ .bottom-instruments .fact-card{position:absolute;right:0;bottom:46px}
+ .prompt-stage{padding-bottom:44px}
+}
+@media(max-width:730px){
+ .ocean-world{inset-inline:-20%}
+ .dive-scene{left:10%;bottom:auto;height:130px}
+ .sub{width:98px}
+ .bottom-instruments{grid-template-columns:minmax(0,1fr);padding-bottom:12px}
+ .bottom-instruments .fact-card{grid-column:1;width:100%;margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){.ocean-world{transition:none}}
+
+/* Expedition backdrop: a continuous painting, with a second layer of moving sediment. */
+.mission{--craft-y:18%;--meters:0;--scene-height:700px}
+.ocean-field{background:#041828}
+.ocean-world{
+ inset:0 -4% auto;
+ height:max(355%,324vw);
+ background:linear-gradient(#1b6b7b 0%,#10435a 20%,#082741 43%,#060f29 64%,#030714 100%);
+ transform:translate(calc(var(--voyage-side) * -4%),calc(-1 * var(--voyage) * (100% - var(--scene-height))));
+}
+.ocean-world::before,.ocean-world::after{content:none}
+.ocean-panorama{display:block;width:100%;height:100%;object-fit:cover;object-position:55% top}
+.ocean-parallax{
+ position:absolute;inset:-35% -6% -35%;opacity:.30;
+ background:radial-gradient(circle,#cdffefae 0 1px,transparent 2.4px) 7px 21px/163px 132px,
+            radial-gradient(circle,#b2d8e193 0 .7px,transparent 1.7px) 83px 43px/217px 181px;
+ transform:translate(calc(var(--voyage-side) * -3%),calc(var(--voyage) * -17%));
+ transition:transform 2.65s cubic-bezier(.19,.62,.27,1);mix-blend-mode:screen
+}
+.stage-dark{
+ background:linear-gradient(90deg,#02132585 0%,#02132525 38%,transparent 71%,#02121b31),linear-gradient(0deg,#020a16d9 0,transparent 20%,transparent 78%,#03142576);
+ box-shadow:inset 0 0 0 100vmax rgb(2 7 19 / calc(var(--darken) * .34))
+}
+.sonar-grid{opacity:.30}
+.prompt-stage>.panel{width:min(54%,650px);background:linear-gradient(139deg,#092433f2,#051321e6 73%);box-shadow:0 20px 55px #01081796,0 1px 0 #b5fff41a inset}
+.prompt-stage .panel h2{font-size:clamp(2rem,4vw,3.55rem)}
+.depth-scale{
+ display:block;position:absolute;inset:-8% -4px -5% auto;
+ width:105px;overflow:hidden;
+ mask-image:linear-gradient(transparent,black 10%,black 91%,transparent);
+ --tick-scale:.057%;
+ text-shadow:0 1px 5px #020e1a,0 0 7px #020e1a;
+}
+.depth-ruler{
+ position:absolute;height:100%;left:0;right:4px;top:var(--craft-y);
+ transform:translateY(calc(-1 * var(--meters) * var(--tick-scale)));
+ transition:transform 2.15s cubic-bezier(.19,.62,.27,1),top 2.15s cubic-bezier(.19,.62,.27,1)
+}
+.depth-ruler span{
+ position:absolute;top:calc(var(--tick) * var(--tick-scale));right:0;
+ transform:translateY(-50%);align-items:center;min-height:1px
+}
+.depth-ruler span::after{border-color:#b1e6d6a6;width:15px}
+.depth-ruler span.minor::after{border-color:#b1e6d662;width:7px}
+@media(max-width:950px){.prompt-stage>.panel{width:min(60%,615px)}}
+@media(max-width:730px){
+ .ocean-world{inset-inline:-23%;height:max(330%,438vw)}
+ .ocean-panorama{object-position:61% top}
+ .depth-scale{width:75px;--tick-scale:.049%;inset:-3% -2px -5% auto}
+ .depth-ruler span::after{width:9px}
+ .depth-ruler span.minor::after{width:4px}
+ .depth-ruler span:nth-child(even){visibility:visible}
+ .prompt-stage>.panel{width:100%}
+ .prompt-stage .panel h2{font-size:clamp(1.82rem,6.6vw,2.65rem)}
+}
+@media(prefers-reduced-motion:reduce){
+ .ocean-parallax,.depth-ruler{transition:none!important}
+ .ocean-parallax{mix-blend-mode:normal;opacity:.16}
+}

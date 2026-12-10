@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f1c">
+<title>DEEP CUT — Underwater Hip-Hop Arcade</title>
+<meta name="description" content="Sechs oder zehn Hip-Hop-Prompts. Je seltener dein gültiger Pick, desto mehr Punkte.">
+<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="ocean-pixel.webp" type="image/webp"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="depth-travel.css"><link rel="stylesheet" href="pixel-ocean.css">
+<script type="module" src="game.js"></script>
+</head>
+<body>
+<header class="wrap top">
+  <a data-aria-copy="brand" class="brand" href="./" aria-label="Deep Cut Startseite"><img src="mark.svg" alt="" width="34" height="34"><span>DEEP<span class="brand-red">CUT</span></span></a>
+  <div class="top-end">
+    <span class="edition" data-copy="edition">HIP-HOP UNTER WASSER</span>
+    <fieldset id="language-switch" class="language-switch">
+      <legend data-copy="language">Sprache</legend>
+      <input id="language-de" type="radio" name="language" value="de" checked><label for="language-de"><span class="flag flag-de" aria-hidden="true"></span><span class="language-code" aria-hidden="true">DE</span><span class="sr-only" lang="de">Deutsch</span></label>
+      <input id="language-en" type="radio" name="language" value="en"><label for="language-en"><span class="flag flag-en" aria-hidden="true"></span><span class="language-code" aria-hidden="true">EN</span><span class="sr-only" lang="en">English</span></label>
+    </fieldset>
+    <button type="button" class="link-button" id="rules-open" data-copy="rules">Spielregeln</button>
+  </div>
+</header>
+<main class="mission">
+  <div class="ocean-field" aria-hidden="true">
+    <div class="ocean-world"><img class="ocean-panorama" alt="" src="ocean-pixel.webp" fetchpriority="high" decoding="async"></div>
+    <div class="ocean-parallax"></div>
+    <canvas class="sea-life" id="sea-life" aria-hidden="true"></canvas>
+    <div class="stage-dark"></div>
+  </div>
+  <div class="telemetry wrap">
+    <div class="mission-id"><p class="label"><i></i> <span data-copy="active">TAUCHGANG AKTIV</span></p><p id="pool-size">56 PROMPTS · 6 PRO TAUCHGANG</p></div>
+    <div class="run-settings">
+      <fieldset id="question-mode" class="dive-length mode-length">
+        <legend data-copy="questionMode">Fragenmodus</legend>
+        <input id="mode-open" type="radio" name="question-mode" value="open" checked><label for="mode-open" data-copy="openMode">Mix</label>
+        <input id="mode-expert" type="radio" name="question-mode" value="expert"><label for="mode-expert" data-copy="expertMode">Nische</label>
+      </fieldset>
+      <fieldset id="dive-length" class="dive-length">
+        <legend data-copy="length">Tauchganglänge</legend>
+        <input id="dive-6" type="radio" name="dive-length" value="6" checked><label for="dive-6" data-dives="6">6 Runden</label>
+        <input id="dive-10" type="radio" name="dive-length" value="10"><label for="dive-10" data-dives="10">10 Runden</label>
+      </fieldset>
+    </div>
+    <div class="session"><span class="label" data-copy="depth">TAUCHTIEFE</span><strong id="score">0</strong><span> m</span><span id="point-score" class="points-readout">0 Punkte</span></div>
+  </div>
+  <div class="dive-scene" id="dive-scene" aria-hidden="true">
+    <div class="sonar-grid"></div>
+    <div class="depth-scale"><div id="depth-scale" class="depth-ruler"></div></div>
+    <div class="sub">
+      <div class="sub-body">
+        <div class="sub-drift">
+          <div class="sub-beam"></div>
+          <div class="sub-exhaust"><i></i><i></i><i></i><i></i></div>
+          <img class="sub-sprite" src="sub-pixel.svg" width="104" height="44" alt="" decoding="async">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="prompt-stage wrap">
+    <section class="panel" id="play" aria-labelledby="prompt">
+      <div class="panel-head"><span class="label" id="category">DEEP CUT</span><span id="round-no">RUNDE 01 / 06</span></div>
+      <div class="panel-content">
+        <h2 id="prompt">Tauchgang wird geladen …</h2>
+        <p id="prompt-detail" class="prompt-detail"></p>
+        <form id="guess-form">
+          <label for="guess" data-copy="pick">Deine Antwort</label>
+          <div class="answer-row"><input id="guess" type="text" maxlength="160" placeholder="Antwort eingeben …" autocomplete="off" spellcheck="false"><button class="primary" id="submit" type="submit">Antwort prüfen</button></div>
+        </form>
+        <div class="round-actions"><button type="button" class="link-button" id="skip" data-copy="skip">Überspringen</button><button type="button" class="link-button" id="hint" data-copy="hint">Tipp anzeigen</button><span id="lookup-mode" class="mode-note"></span></div>
+        <p id="feedback" aria-live="polite" hidden></p>
+        <section id="reveal" aria-labelledby="result-title" hidden>
+          <div class="reveal-head"><div><p class="label" id="tier">DEEP CUT</p><h3 id="result-title"></h3><div id="result-meta"></div></div><strong id="earned"></strong></div>
+          <button type="button" class="primary next" id="next">Nächste Runde</button>
+        </section>
+      </div>
+    </section>
+  <section id="finish" class="panel finish" hidden aria-labelledby="finish-title">
+    <div class="panel-head"><span class="label" data-copy="finished">TAUCHGANG ABGESCHLOSSEN</span><span>VOL. 01</span></div>
+    <div class="panel-content"><h2 id="finish-title" data-copy="finishTitle">Das war dein Tauchgang.</h2><p id="finish-score" aria-live="polite"></p><ol id="tracklist"></ol>
+      <div class="finish-actions"><button class="primary" type="button" id="restart" data-copy="restart">Nochmal spielen</button><button class="secondary" type="button" id="copy" data-copy="copy">Ergebnis kopieren</button></div><p id="copied" aria-live="polite"></p>
+    </div>
+  </section>
+  </div>
+  <div class="bottom-instruments wrap">
+    <aside class="fact-card" id="depth-fact" hidden aria-labelledby="fact-label">
+      <div aria-live="polite" aria-atomic="true">
+        <p class="fact-label" id="fact-label"></p><p id="fact-text"></p>
+      </div>
+      <a id="fact-source" href="https://oceanexplorer.noaa.gov/" target="_blank" rel="noopener noreferrer"></a>
+    </aside>
+    <div class="dive-dock">
+    <div class="dive-status"><span class="zone-dot" aria-hidden="true"></span><span id="dive-zone">OBERFLÄCHE</span></div>
+    <ol id="progress" data-aria-copy="progress" aria-label="Rundenfortschritt"></ol>
+    </div>
+  </div>
+</main>
+<footer class="wrap foot"><span data-copy="footBrand">DEEP CUT / HIP-HOP UNTER WASSER</span><span data-copy="footNote">Kuratierte Seltenheit · Online-Abgleich je nach Frage</span></footer>
+<dialog id="rules" aria-labelledby="rules-title">
+  <form method="dialog" class="dialog-wrap">
+    <button class="close" data-aria-copy="closeRules" aria-label="Spielregeln schließen">×</button>
+    <p class="label" data-copy="rulesLabel">DEEP CUT / SPIELANLEITUNG</p><h2 id="rules-title" data-copy="rulesTitle">Je seltener, desto besser.</h2>
+    <ol><li data-copy="rule1">Wähle vor dem ersten gewerteten Pick oder Skip zwischen 6 und 10 Dives. Je nach Frage tippst du einen Albumtitel, Song, Künstler oder Producer ein.</li><li data-copy="rule2">Jeder Punkt bringt dich 10 Meter tiefer. Kuratierte Treffer haben Seltenheitspunkte, Treffer aus dem Online-Katalog eine feste Wertung.</li><li data-copy="rule3">Bei Runden mit „Katalog + Live“ prüft Wikidata unbekannte Antworten. Die anderen Runden nutzen eine kuratierte Antwortliste. Ein nicht bestätigter Titel ist nicht automatisch falsch.</li></ol>
+    <p data-copy="rulesNote">Bis zu 6.000 Meter bei 6 Dives bzw. 10.000 Meter bei 10 Dives. Ein Tipp begrenzt die Runde auf 60 Punkte. Es gibt keine Live-Spielerstatistik.</p><button class="primary" data-copy="rulesDone">Los geht’s</button>
+  </form>
+</dialog>
+</body></html>
