@@ -42,7 +42,8 @@ function drawScale(){
 }
 const normalized=s=>s.normalize("NFKD").toLowerCase().replace(/\p{M}/gu,"").replace(/&/g," and ").replace(/[^\p{L}\p{N}]+/gu," ").trim().replace(/\s+/g," ");
 const variants=s=>{const n=normalized(s);return [n,n.replace(/^(the|a|an) /,""),n.replace(/ /g,"")];};
-const names=a=>[a.title,...a.aliases].flatMap(t=>[...variants(t),...variants(a.artist+" "+t),...variants(t+" "+a.artist),...variants(t+" von "+a.artist),...variants(t+" by "+a.artist)]);
+const names=a=>[a.title,...a.aliases].flatMap(t=>[
+ ...variants(t),...[a.artist,...(a.artistAliases||[])].filter(Boolean).flatMap(n=>[...variants(n+" "+t),...variants(t+" "+n),...variants(t+" von "+n),...variants(t+" by "+n)])]);
 const exact=(d,q)=>{const qs=variants(q);return d.answers.find(a=>names(a).some(x=>qs.includes(x)));};
 const pad=n=>String(n).padStart(2,"0");
 const resultScore=()=>results.reduce((a,b)=>a+b.score,0);

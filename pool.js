@@ -1,5 +1,6 @@
 import {deck} from "./decks.js";
 import {openQuestions} from "./open-questions.js";
+import {expandedQuestions} from "./catalog-expansion.js";
 
 const original = deck.map((q, i) => ({...q, id:"base-"+i, onlineIndex:i}));
 const source = i => deck[i].answers;
@@ -476,7 +477,7 @@ Street's Disciple|Nas|2004|Streets Disciple
 `)
 ];
 
-export const pool = [...original,...more,...openQuestions].map(q=>{
+export const pool = [...original,...more,...openQuestions,...expandedQuestions].map(q=>{
  const seen=new Set();
  const answers=q.id==="title-the"?[...q.answers,{title:"The Life of Pablo",artist:"Kanye West",year:"2016",points:27,aliases:["Life of Pablo","TLOP"]}]:q.answers;
  return {...q,answers:answers.filter(a=>{const key=a.title.toLowerCase();if(seen.has(key))return false;seen.add(key);return true;})};
@@ -484,18 +485,43 @@ export const pool = [...original,...more,...openQuestions].map(q=>{
 export const RUN_LENGTH=6;
 export const RUN_LENGTHS=Object.freeze([RUN_LENGTH,10]);
 export const BAG_KEY="deepcut-prompt-bag-v1";
-export const OPEN_BAG_KEY="deepcut-open-bag-v1";
+export const OPEN_BAG_KEY="deepcut-open-bag-v2";
 const broadIds=new Set(["base-0","base-1","base-3","base-4","debut","rap-duos","duos-producer","producers-90s","instrumental","title-one-word","title-the","sequel","double-cd"]);
-const openIds=new Set(openQuestions.map(q=>q.id));
+const openIds=new Set([...openQuestions,...expandedQuestions.filter(q=>q.open)].map(q=>q.id));
 export const questionSets=Object.freeze({
  open:pool.filter(q=>broadIds.has(q.id)||openIds.has(q.id)),
  expert:pool.filter(q=>!broadIds.has(q.id)&&!openIds.has(q.id))
 });
-export function bagKey(mode){return mode==="expert"?"deepcut-expert-bag-v1":OPEN_BAG_KEY;}
+export function bagKey(mode){return mode==="expert"?"deepcut-expert-bag-v2":OPEN_BAG_KEY;}
 export function shuffle(items,rng=Math.random){
  const result=[...items];
  for(let i=result.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
  return result;
+}
+
+// Shuffle once, then spread similar prompt types out when another is available.
+// The saved queue stores the exact order, so changes to language/length do not reset it.
+function vary(items,questions,rng){
+ const random=shuffle(items,rng);
+ const categories=new Map();
+ for(const id of random){
+  const q=questions.get(id);
+  const family=q.family||"classic";
+  if(!categories.has(family))categories.set(family,[]);
+  categories.get(family).push(id);
+ }
+ const queues=[...categories.values()];
+ let previous=null;
+ const ordered=[];
+ while(ordered.length<random.length){
+  const available=queues.filter(q=>q.length&&q!==previous);
+  const options=available.length?available:queues.filter(q=>q.length);
+  const weight=options.reduce((n,q)=>n+q.length,0);
+  let sample=rng()*weight, picked=options[options.length-1];
+  for(const q of options){sample-=q.length;if(sample<0){picked=q;break;}}
+  ordered.push(picked.shift());previous=picked;
+ }
+ return ordered;
 }
 export function reserve(pending,rng=Math.random,length=RUN_LENGTH,eligible=pool){
  if(!RUN_LENGTHS.includes(length)) throw new RangeError("Unsupported dive length");
@@ -504,10 +530,10 @@ export function reserve(pending,rng=Math.random,length=RUN_LENGTH,eligible=pool)
  if(all.length<length)throw new RangeError("Not enough eligible prompts");
  let queue=(Array.isArray(pending)?pending:[]).filter(id=>allowed.has(id)).slice(0,all.length+length);
  if(new Set(queue.slice(0,length)).size<Math.min(length,queue.length)) queue=[...new Set(queue)];
- if(!queue.length)queue=shuffle(all,rng);
+ if(!queue.length)queue=vary(all,questions,rng);
  if(queue.length<length){
   const remaining=new Set(queue);
-  queue.push(...shuffle(all.filter(id=>!remaining.has(id)),rng),...shuffle([...remaining],rng));
+  queue.push(...vary(all.filter(id=>!remaining.has(id)),questions,rng),...shuffle([...remaining],rng));
  }
  return {queue,rounds:queue.slice(0,length).map(id=>questions.get(id))};
 }

@@ -1,3 +1,4 @@
+import {titleChecks} from "./catalog-expansion.js";
 // Public read-only Wikidata lookups. No secret, account, or user identifier is sent.
 const API = "https://www.wikidata.org/w/api.php";
 const POINTS = 45;
@@ -110,6 +111,12 @@ const producerRules = {"ye-prod":"kanyewest","rza-prod":"rza","dilla-work":"jdil
 const extraRules = new Set(["title-the","title-one-word","sequel","pac-studio","instrumental","title-number","any-rap-album","jazz-rap","g-funk"]);
 
 function lookupRule(q) {
+  const local=q?.catalogLookup;
+  if (local && /^catalog-[a-z0-9-]+$/.test(q.id||"")) {
+    if (Number.isInteger(local.year) && local.year>=1979 && local.year<=2099) return "catalog-year:"+local.year;
+    if (Array.isArray(local.artist) && local.artist.length>0 && local.artist.every(n=>typeof n==="string")) return "catalog-artist:"+JSON.stringify(local.artist);
+    if (Object.hasOwn(titleChecks,local.title)) return "catalog-title:"+local.title;
+  }
   if (Number.isInteger(q?.onlineIndex) && q.onlineIndex >= 0 && q.onlineIndex <= 5) return q.onlineIndex;
   return typeof q?.id === "string" && (
     Object.hasOwn(rangedRules,q.id) || Object.hasOwn(pairRules,q.id) || Object.hasOwn(yearRules,q.id) ||
@@ -134,6 +141,12 @@ function qualifiesQuestion(rule, record) {
   }
   const studio = studioAlbum(record);
   const rapGenre = anyMatch(genres,rap);
+  if (rule.startsWith("catalog-year:")) return studio && rapGenre && year===Number(rule.slice(13));
+  if (rule.startsWith("catalog-title:")) return studio && rapGenre && titleChecks[rule.slice(14)]?.(title)===true;
+  if (rule.startsWith("catalog-artist:")) {
+    const expected=JSON.parse(rule.slice(15)).map(artistKey);
+    return studio && artistCount===1 && artistNames.some(n=>expected.includes(artistKey(n)));
+  }
   if (Object.hasOwn(pairRules,rule)) {
     const allTime = ["ghost-rae","gza-method","deck-masta","ug-rza","tribe"].includes(rule);
     const dateMatches = allTime || (rule==="aesop-atmo" ? is00s(year) : is90s(year));
