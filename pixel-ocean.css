@@ -129,8 +129,18 @@ body{background:var(--water-night)}
 .dive-scene .sonar-grid{display:none}
 .dive-scene .depth-crosshair{opacity:.42}
 .dive-scene .sub{width:clamp(145px,16vw,285px)}
-.dive-scene .sub-beam{opacity:.68;inset:-1% -106% -39% 93%}
-.dive-scene .beam-secondary{opacity:.32;inset:28% -88% -51% 93%;transform-origin:5% 50%;transform:rotateZ(13deg)}
+/* Match the bright pixels in sub-pixel.svg (104 × 44). The cone's clipped
+   nozzle is at y=45.5%; pivot around it so the angled beam cannot drift. */
+.dive-scene .sub-beam{
+ --lamp-x:98.5;--lamp-y:22;--cone-width:113%;--cone-height:140%;
+ opacity:.68;inset:auto;left:calc(var(--lamp-x) * 100% / 104);
+ top:calc(var(--lamp-y) * 100% / 44 - var(--cone-height) * .455);
+ width:var(--cone-width);height:var(--cone-height);transform-origin:0 45.5%;
+}
+.dive-scene .beam-secondary{
+ --lamp-y:29;--cone-width:95%;--cone-height:123%;
+ opacity:.32;transform:rotateZ(13deg);
+}
 .sub-rotor{
  position:absolute;top:20%;left:-4%;width:14%;height:62%;z-index:1;
  background:repeating-linear-gradient(#132e36 0 14%,#b4d7b6 14% 25%,#386967 25% 44%);
@@ -229,18 +239,16 @@ body{background:var(--water-night)}
 .dive-scene[data-beat-palette="violet"]{--cabin-key:#b396ff;--cabin-fill:#97dfff}
 .dive-scene[data-beat-palette="gold"]{--cabin-key:#ffe099;--cabin-fill:#ffc0bf}
 .cabin-pulse,.cabin-ray{position:absolute;pointer-events:none;opacity:0}
-.cabin-pulse{
- z-index:2;inset:30.6% 14.5% 37.6% 55%;
- background:linear-gradient(90deg,var(--cabin-key) 0%,var(--cabin-key) 48%,transparent 48%,transparent 53%,var(--cabin-fill) 53%);
- clip-path:polygon(0 42%,12% 42%,12% 20%,31% 20%,31% 4%,71% 4%,71% 17%,84% 17%,84% 38%,96% 38%,96% 64%,100% 64%,100% 82%,88% 82%,88% 100%,11% 100%,11% 81%,0 81%)
-}
+.sub .cabin-pulse{position:absolute;z-index:2;inset:0;width:100%;height:100%;filter:none}
+.cabin-key-glass{fill:var(--cabin-key)}
+.cabin-fill-glass{fill:var(--cabin-fill)}
 .cabin-ray{
- z-index:-1;inset:42% -20% -74% 48%;
+ z-index:-1;inset:auto;left:calc(50 * 100% / 104 - 72% * .28);top:calc(27 * 100% / 44);width:72%;height:132%;
  background:linear-gradient(154deg,color-mix(in srgb,var(--cabin-key) 77%,transparent),transparent 79%);
  clip-path:polygon(18% 0,38% 0,44% 15%,53% 15%,63% 31%,70% 31%,82% 48%,90% 48%,100% 65%,71% 100%,53% 80%,46% 80%,38% 63%,31% 63%,21% 47%,14% 47%,6% 32%)
 }
 .cabin-ray-side{
- inset:43% 18% -67% 26%;
+ left:calc(79 * 100% / 104 - 56% * .81);top:calc(27 * 100% / 44);width:56%;height:124%;
  background:linear-gradient(215deg,color-mix(in srgb,var(--cabin-fill) 74%,transparent),transparent 75%);
  clip-path:polygon(72% 0,90% 0,94% 19%,82% 29%,75% 29%,70% 46%,59% 46%,50% 62%,39% 62%,31% 79%,23% 79%,11% 100%,0 77%,11% 58%,20% 58%,33% 40%,42% 40%,53% 25%,62% 25%)
 }
