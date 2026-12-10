@@ -14,7 +14,7 @@ const records = {
   Q002:project("Another Mail Man",1996,["Q900"],["Q11401"],["Q208569"]),
   Q003:project("Another Mail Man",1996,["Q162634"],["Q11401"],["Q208569"]),
   Q004:project("Missing Year",null),
-  Q900:{labels:{en:{value:"Other Artist"}},aliases:{en:[{value:"Otherartist"}]}}
+  Q900:{labels:{en:{value:"Ice Cube"}},aliases:{en:[{value:"IceCube"}]}}
 };
 let calls = 0;
 globalThis.fetch = async (target, options) => {

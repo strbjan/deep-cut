@@ -1,5 +1,5 @@
 import {questionSets,reserve,consume,bagKey,legacyBagKey,upgradeBag,catalogBucket,RUN_LENGTH} from "./pool.js";
-import * as online from "./live.js";
+import * as online from "./live.js?v=fbf40e4497";
 import {ui,formatters,getQuestionCopy,lookupFeedback,LANGUAGE_KEY} from "./i18n.js";
 import {createFactFeed,makeShipController,oceanZone} from "./depth-travel.js";
 import {depthFacts} from "./depth-facts-data.js";
