@@ -3,7 +3,7 @@ import * as online from "./live.js";
 import {ui,formatters,getQuestionCopy,lookupFeedback,LANGUAGE_KEY} from "./i18n.js";
 import {createFactFeed,makeShipController,oceanZone} from "./depth-travel.js";
 import {depthFacts} from "./depth-facts-data.js";
-import {startSeaLife} from "./pixel-life.js";
+import {startSeaLife} from "./pixel-life.js?v=0d8b2738ca";
 import {createOceanSpots,OCEAN_SPOTS,SPOT_KEY} from "./ocean-spots.js";
 import {bindBeat} from "./dive-beat.js";
 import {createRewardFX,rewardTier} from "./dive-rewards.js";

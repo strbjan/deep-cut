@@ -1,32 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="116" height="49" viewBox="0 0 116 49" shape-rendering="crispEdges">
-  <title>DC-02 copper deep-sea research submersible</title>
-  <!-- Stepped silhouette: forward acrylic cabin, rear machinery and twin skids. -->
-  <path fill="#071624" d="M5 22h7v-4h5v-6h10v-4h16V6h12v3h15V7h18v2h9v4h6v5h5v6h7v7h-5v5h-8v4h-9v3H79v3H31v-3H22v-3h-5v-5h-6v-8H5z"/>
-  <path fill="#142b39" d="M16 21h7v-6h8v-4h16V8h6v3h20V9h13v2h10v4h6v6h6v5h4v3h-5v6h-8v4h-8v2H78v3H33v-3h-8v-3h-6v-5h-6v-9h3z"/>
-  <path fill="#ac663d" d="M18 22h7v-6h8v-4h16v-2h3v2h24v-2h10v2h9v4h6v6h7v5h3v2h-6v5h-7v4h-9v1H32v-2h-8v-4h-5v-5h-6v-3h5z"/>
-  <path fill="#e18c46" d="M22 22h5v-6h8v-3h39v-2h13v2h7v4h6v5h7v3h-4v5h-6v5h-9v2H34v-2h-7v-4h-6v-4h-5v-2h6z"/>
-  <path fill="#ffd388" d="M27 17h8v-3h30v2H36v3h-7v6h-7v-2h5zM35 32h25v2H35zM56 12h10v1H56z"/>
-  <path fill="#b76339" d="M24 28h7v2h5v3h24v3H34v-2h-6v-4h-4zM86 34h10v-2h5v3h-4v3H86z"/>
-  <!-- Nose arch, front amber cabin, cold exterior glass. -->
-  <path fill="#ffb766" d="M67 16h6v-3h14v2h7v4h5v6h3v4h-6v4H66v-3h-4v-9h5z"/>
-  <path fill="#153d48" d="M68 17h6v-2h13v2h6v4h5v5h2v3h-6v2H68v-3h-4v-6h4z"/>
-  <path fill="#2b7680" d="M69 18h6v-2h12v2h5v4h5v5h-5v2H70v-2h-4v-4h3z"/>
-  <path fill="#65c7bb" d="M71 19h6v-2h9v2h5v3h5v3H84v-2h-8v4h-8v-4h3z"/>
-  <path fill="#a5efdc" d="M74 18h4v-1h8v1H80v2h-6zM70 21h3v2h-3z"/>
-  <path fill="#f3a557" d="M77 26h3v-4h5v4h4v-3h2v4h3v2H74v-2h3z"/>
-  <path fill="#ffcf82" d="M80 23h3v2h-3zM91 24h1v2h-1zM75 27h3v1h-3z"/>
-  <path fill="#397375" d="M71 30h25v1H71zM83 16h2v14h-2z"/>
-  <!-- Squared aft vents, port window and sonar antenna. -->
-  <path fill="#15404a" d="M24 22h9v-3h5v12h-9v-2h-5zM43 19h11v10H43zM40 11h8V7h9v2h-7v3H40z"/>
-  <path fill="#439589" d="M26 23h2v5h-2zm4-1h2v6h-2zm4-2h2v8h-2zM44 21h8v6h-8zM47 8h2v2h-2z"/>
-  <path fill="#9fe7ba" d="M45 22h4v2h-4zM28 22h3v1h-3zM54 8h3v1h-3z"/>
-  <path fill="#542f27" d="M55 19h3v12h-3zM59 20h3v8h-3z"/>
-  <path fill="#ffc273" d="M56 20h1v8h-1zM60 22h1v4h-1z"/>
-  <!-- Separate upper and lower headlights, rear rail and safety marks. -->
-  <path fill="#142c36" d="M103 20h8v5h-8zM104 30h7v5h-7zM29 36h5v3h44v-3h9v3h-6v3H32v-2h-3z"/>
-  <path fill="#68c7ad" d="M104 21h6v3h-6zM105 31h5v3h-5zM32 40h48v1H32z"/>
-  <path fill="#f6ffc9" d="M107 21h3v2h-3zM108 31h2v2h-2z"/>
-  <path fill="#f7e1a2" d="M37 15h2v2h-2zM42 15h2v2h-2zM48 15h2v2h-2zM54 15h2v2h-2zM31 38h3v1h-3zM83 37h3v1h-3z"/>
-  <path fill="#345762" d="M7 23h10v4H7zM13 21h3v8h-3z"/>
-  <path fill="#81b9b1" d="M8 23h5v1H8z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="44" viewBox="0 0 104 44" shape-rendering="crispEdges">
+  <title>DEEP CUT compact research submersible with a roof hatch</title>
+  <!-- Hand-stepped 1px geometry; lamp centers remain at x97/y27 and x20/y25. -->
+  <g fill="#071624">
+    <!-- Single shrouded propulsor and ventral skid. -->
+    <path d="M5 19h3v-4h5v2h3v4h9v12h-9v3h-5v-2H8v-3H5zM35 32h6v6h31v-4h7v6h-4v2H38v-2h-4z"/>
+    <!-- Fairwater and recessed pressure hatch. -->
+    <path d="M38 16v-4h6V8h4V6h17v2h6v4h5v5h-8v4H36v-5z"/>
+    <!-- Hydrodynamic bow, flattened belly and tapered stern. -->
+    <path d="M17 23h6v-3h7v-3h9v-2h40v2h8v2h5v3h4v2h4v6h-4v2h-5v2h-7v2h-8v2H37v-2H26v-2h-5v-2h-4z"/>
+  </g>
+  <path fill="#24424d" d="M7 20h3v-3h3v2h2v4h10v8H14v3h-3v-3H8v-3H7zM38 36h3v3h32v-2h4v2h-3v1H39v-1h-2v-2z"/>
+  <path fill="#527681" d="M10 19h2v4h2v2h7v3h-8v3h-2v-3H9v-4h1zM40 39h33v1H40z"/>
+  <path fill="#294e59" d="M39 16v-3h6V9h5V7h14v2h5v4h6v3z"/>
+  <!-- Wide closed hatch: visible hinge, raised lid and inset gasket. -->
+  <path fill="#566e70" d="M47 10h19v3h5v3H43v-2h4z"/>
+  <path fill="#91aca0" d="M49 8h14v1h4v2h-3v-1H50v1h-3v-1h2zM46 13h7v1h-7z"/>
+  <path fill="#233943" d="M51 11h12v1H51zM54 9h6v1h-6zM64 12h3v2h-3z"/>
+  <path fill="#294b56" d="M20 24h7v-3h7v-3h8v-2h35v2h9v2h6v3h4v7h-5v2h-8v2h-8v2H38v-2H27v-2h-5v-2h-2z"/>
+  <path fill="#496d72" d="M22 24h6v-3h8v-2h8v-2h34v2h8v2h6v3h4v5h-6v2h-9v2H39v-2H28v-2h-6z"/>
+  <path fill="#6d8f8e" d="M28 22h8v-2h9v-2h32v2h8v2h7v2h-9v-2H45v1H29z"/>
+  <path fill="#a2b3a5" d="M45 18h28v1H45zM37 20h7v1h-7zM77 20h7v1h-7z"/>
+  <path fill="#a38d5e" d="M28 28h12v1h46v1h-6v1H40v-1H28z"/>
+  <path fill="#1d3946" d="M23 25h10v3H23zM25 31h7v1h-7zM37 33h41v1H37z"/>
+  <path fill="#577982" d="M25 25h1v2h-1zM28 25h1v2h-1zM31 25h1v2h-1zM65 24h1v3h-1z"/>
+  <!-- Compact aft observation port and wider bow pressure glass. -->
+  <path fill="#a4a68d" d="M46 22h8v1h2v5h-2v1h-8v-1h-2v-5h2zM73 21h10v1h3v2h2v4h-3v1H73v-1h-3v-5h3z"/>
+  <path fill="#142f3c" d="M46 23h8v1h1v3h-1v1h-8v-1h-1v-3h1zM73 22h10v1h2v2h2v2h-2v1H73v-1h-2v-3h2z"/>
+  <path fill="#437b80" d="M47 24h6v2h1v1h-7zM74 23h8v1h3v2h1v1H74v-1h-2v-2h2z"/>
+  <path fill="#a5d6c6" d="M47 24h3v1h-3zM74 23h5v1h-4v1h-2v-1h1z"/>
+  <path fill="#243e48" d="M36 21h1v1h-1zM42 20h1v1h-1zM60 22h1v1h-1zM68 26h1v1h-1zM84 30h1v1h-1z"/>
+  <!-- Two light housings aligned to the first-party dual CSS beams. -->
+  <path fill="#142c36" d="M92 20h8v5h-8zM93 27h7v5h-7z"/>
+  <path fill="#68c7ad" d="M93 21h6v3h-6zM94 28h5v3h-5z"/>
+  <path fill="#f6ffc9" d="M96 21h3v2h-3zM97 28h2v2h-2z"/>
+  <path fill="#d88b60" d="M19 24h3v3h-3z"/>
+  <path fill="#ffca82" d="M19 24h1v1h-1z"/>
+  <path fill="#ebf5a1" d="M58 6h2v2h-2z"/>
 </svg>

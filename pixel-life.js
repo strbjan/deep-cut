@@ -1,23 +1,19 @@
 import {OCEAN_SPOTS} from "./ocean-spots.js";
-const fishA=[
- "   hh          ",
- "  hhl    mm    ",
- "   lm   mhhmm  ",
- "   mlmmmhhlmhmm",
- "   mmmllmmmlmlg",
- "   lm   mmmmm  ",
- "  mml     m    ",
- "   mm          "
+const fish=[
+ ["    h     ","h  mhhm   ","lmmmmmhhmg","h  llmmml ","     l    "],
+ ["          ","h  mhhm   ","lmmmmmhhmg","h  llmmml ","     l    "]
 ];
-const fishB=[
- "         m     ",
- "   m    mhhm   ",
- "   lmm mmhmmhm ",
- "   mmmmhhlmhmml",
- "   lmmllmmlmlmg",
- "   mmm  mmmlmm ",
- "   m     mmm   ",
- "          m    "
+const dart=[
+ ["m    hhm   ","lmmmmhhmmhg","m    lmmll ","      l    "],
+ ["     hhm   ","hmmmmhhmmhg","l    lmmll ","m     l    "]
+];
+const lantern=[
+ ["       hhm ","m     hmhmm","lmmmmmhmmmg","m  ggmmmmll","    gl l   "],
+ ["       hhm ","m     hmhmm"," hmmmmhmmmg","l  ggmmmmll","m   gl l   "]
+];
+const javelin=[
+ ["         mhh      ","mm   mmmhmmmmm    ","lmmmmmhmmmhmmmgg  ","mm   lllmmlllll   ","       l ml       "],
+ ["         mhh      "," m   mmmhmmmmm    ","hmmmmmhmmmhmmmgg  ","lm   lllmmlllll   "," m     l ml       "]
 ];
 const jellyA=[
  "    mmmmm    ",
@@ -114,6 +110,8 @@ const wildlifeNew={
  ],
 };
 const palettes={
+ silver:{m:"#5398ac",h:"#b5ddda",l:"#245476",g:"#183c55"},
+ jade:{m:"#489e9e",h:"#9ad4b9",l:"#275c7e",g:"#133549"},
  shoal:{m:"#62c9d6",h:"#b9f4e3",l:"#216c94",g:"#0b355c"},
  reef:{m:"#ed956d",h:"#ffcf9c",l:"#854b74",g:"#132b56"},
  deep:{m:"#4671a8",h:"#81a8dc",l:"#1c355d",g:"#aaf7bd"},
@@ -133,18 +131,85 @@ const palettes={
  narwhal:{m:"#91aace",h:"#d0e9ed",l:"#516990",g:"#263d58"},
  penguin:{m:"#e6e3cf",h:"#44536e",l:"#233957",g:"#edd37e"}
 };
+function compile(rows){
+ const width=Math.max(...rows.map(row=>row.length)), runs=[];
+ rows.forEach((row,y)=>{
+  for(let start=0;start<row.length;){
+   const code=row[start];let end=start+1;
+   while(end<row.length&&row[end]===code)end++;
+   if(code!==" ")runs.push([start,y,end-start,code]);
+   start=end;
+  }
+ });
+ return {width,height:rows.length,runs};
+}
+const compiled=new Map();
 const fract=x=>x-Math.floor(x);
 const rand=(i,phase=0)=>fract(Math.sin(i*81.419+phase*37.81)*81328.378);
 const wrap=(n,len)=>((n%len)+len)%len;
-function drawSprite(ctx,rows,palette,x,y,scale,flip=false){
+function drawSprite(ctx,rows,palette,x,y,scale,flip,w,h){
+ if(!compiled.has(rows))compiled.set(rows,compile(rows));
+ const sprite=compiled.get(rows);
  x=Math.round(x);y=Math.round(y);
- for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){
-  const color=palette[rows[j][i]];if(!color)continue;
-  ctx.fillStyle=color;
-  ctx.fillRect(x+(flip?rows[j].length-1-i:i)*scale,y+j*scale,scale,scale);
+ if(x+sprite.width*scale<=0||x>=w||y+sprite.height*scale<=0||y>=h)return;
+ for(const [sx,sy,run,code] of sprite.runs){
+  const px=x+(flip?sprite.width-sx-run:sx)*scale, py=y+sy*scale;
+  if(px+run*scale<=0||px>=w||py>=h)continue;
+  ctx.fillStyle=palette[code];
+  ctx.fillRect(px,py,run*scale,scale);
  }
 }
-
+const schoolFrames={sardine:fish,dart,lantern,javelin};
+// Speed is internal canvas pixels/sec; signed speed controls the entry side.
+// Each concentration has its own depth lane, start time, and formation.
+const groupsByZone={
+ shallow:[
+  ["sardine","silver",.17, .37, 10,18,.64],
+  ["dart","jade",.28, .82,-19,10,.74],
+  ["sardine","reef",.48, .70, 5,6,.83],
+  ["javelin","shark",.37,.91,-26,3,.72],
+  ["sardine","silver",.69,.99, 8,14,.62],
+ ],
+ twilight:[
+  ["sardine","silver",.15,.42, 8,15,.55],
+  ["lantern","deep",.30,.9,-14,13,.83],
+  ["javelin","shark",.69,.91,-22,2,.69],
+  ["lantern","deep",.77,.86, 7,9,.80]
+ ],
+ deep:[
+  ["lantern","deep",.22,.55, 7,12,.82],
+  ["lantern","deep",.68,.98,-14,9,.70],
+  ["lantern","silver",.46,.92, 3,6,.45]
+ ]
+};
+function paintGroups(ctx,groups,w,h,top,waterHeight,seconds,vertical){
+ // Only the schools are scaled back on small devices; rare species still pass by.
+ const compact=w<220;
+ for(let g=0;g<groups.length;g++){
+  const [kind,palette,lane,phase,speed,n,alpha]=groups[g];
+  const frames=schoolFrames[kind],reverse=speed<0,tail=reverse?1:-1;
+  const scale=1;
+  const count=compact&&n>6?Math.ceil(n*.75):n;
+  const columns=Math.ceil(Math.sqrt(count*1.35));
+  const spacing=scale*(kind==="javelin"?19:kind==="ray"?12:8);
+  const reach=columns*spacing+40;
+  const back=reverse?reach:45;
+  const center=wrap(w*phase+back+seconds*speed,w+reach+45)-back;
+  const y=vertical(lane,Math.sin(seconds*(.35+g*.09)+g)*3,.45+g%3*.10);
+  const tempo=Math.abs(speed)>12?5:Math.abs(speed)>5?3:1.55;
+  ctx.globalAlpha=alpha;
+  for(let i=0;i<count;i++){
+   const col=i%columns,row=Math.floor(i/columns);
+   const shift=tail*(col*spacing+row*2+rand(i+1,g)*5);
+   const gap=(row-(count-1)/(columns*2))*scale*5+(rand(i+1,g+13)-.5)*6;
+   const sprite=frames[Math.floor(seconds*tempo+rand(i+1,g+3)*3)%2];
+   const bob=Math.sin(seconds*.68+i*1.21+g)*1.8;
+   drawSprite(ctx,sprite,palettes[palette],center+shift,Math.max(top,y+gap+bob),scale,reverse,w,h);
+  }
+ }
+}
+const specimenSpeed={turtle:4,ray:9,seal:16,crab:2,shark:24,eel:11,narwhal:8,
+ penguin:19,seahorse:2.5,squid:10,angler:4,isopod:2,snailfish:3,octopus:3};
 export const locationWildlife={
  surface:["turtle"],light:["turtle"],twilight:["squid"],
  midnight:["angler","squid"],abyss:["isopod","octopus"],hadal:["snailfish","isopod"]
@@ -157,47 +222,34 @@ export function paintSeaLife(ctx,w,h,seconds=0,zone="surface",waterline=0,travel
  if(waterHeight<12)return;
  const shallow=zone==="surface"||zone==="light", twilight=zone==="twilight";
  const deep=!shallow&&!twilight;
- const groups=shallow?8:twilight?6:4;
  // Near wildlife is tied to the water column, then swims across it on its own.
  const vertical=(y,drift,pace)=>top+wrap(waterHeight*y+drift+travel*pace,waterHeight);
- for(let group=0;group<groups;group++){
-  const reverse=group%2===1,scale=group===0&&w>=400?2:1;
-  const speed=(group%3+3)*(reverse?-.84:1);
-  const x=wrap(w*(.58+group*.177)+seconds*speed,w+120)-48;
-  const y=vertical(.10+group*.094,Math.sin(seconds*.60+group)*3,.45+group%3*.10);
-  const n=deep?3:group%3+4;
-  for(let i=0;i<n;i++){
-   const shift=reverse?1:-1;
-   const body=Math.floor(seconds*5+i+group)%3===1?fishB:fishA;
-   const palette=palettes[deep?"deep":group%4===0?"reef":"shoal"];
-   ctx.globalAlpha=deep?.63:group%3===0?.81:.61;
-   drawSprite(ctx,body,palette,x+shift*(i*11+rand(i,group)*12),y+rand(i,group*2)*22,scale,reverse);
-  }
- }
+ paintGroups(ctx,groupsByZone[shallow?"shallow":twilight?"twilight":"deep"],w,h,top,waterHeight,seconds,vertical);
  if(!shallow){
   for(let i=0;i<(deep?5:4);i++){
    const pulse=Math.sin(seconds*.75+i*2);
    const x=w*(.13+(i%4)*.23)+Math.sin(seconds*.58+i)*8;
    const y=vertical(.16+i*.172,-seconds*(1.1+i*.27),.61);
    ctx.globalAlpha=(deep?.63:.76)+pulse*.13;
-   drawSprite(ctx,pulse>0?jellyA:jellyB,palettes.jelly,x,y,(w>=400&&i===0)?2:1);
+   drawSprite(ctx,pulse>0?jellyA:jellyB,palettes.jelly,x,y,(w>=400&&i===0)?2:1,false,w,h);
   }
  }
  const siteWildlife=shallow&&Object.hasOwn(OCEAN_SPOTS,spot)?OCEAN_SPOTS[spot].wildlife:null;
  const specimens=siteWildlife??locationWildlife[zone]??locationWildlife.surface;
  for(let i=0;i<(siteWildlife?siteWildlife.length:shallow?2:4);i++){
   const species=specimens[i%specimens.length], sprite=wildlife[species];
-  const move=[6,-4,3,-7][i], size=(w>260&&i%2===0)||(siteWildlife&&w>140&&i===0)?2:1;
-  const x=wrap(w*(.10+i*.247)+seconds*move,w+100)-24;
+  const move=(specimenSpeed[species]??5)*(i%2===0?1:-1), size=(w>260&&i%2===0)||(siteWildlife&&w>140&&i===0)?2:1;
+  const x=wrap(w*(.10+i*.247)+seconds*move+64,w+128)-64;
   const low=species==="isopod"||species==="octopus"||species==="crab";
   const y=vertical((low?.64:.23)+i*(low?.044:.13),Math.sin(seconds*.79+i*2)*4,.65+i*.045);
   ctx.globalAlpha=low?.76:.93;
   if(species==="angler"){
    const glowX=Math.round(x+(move<0?10:7)*size),glowY=Math.round(y);
    ctx.fillStyle="#caff9a";ctx.globalAlpha=.23;
-   ctx.fillRect(glowX-2,Math.max(top,glowY-2),size+4,size+4);ctx.globalAlpha=.95;
+   if(glowX+size+2>0&&glowX-2<w&&glowY-2<h)ctx.fillRect(glowX-2,Math.max(top,glowY-2),size+4,size+4);
+   ctx.globalAlpha=.95;
   }
-  drawSprite(ctx,sprite,palettes[species],x,Math.max(top,y),size,move<0);
+  drawSprite(ctx,sprite,palettes[species],x,Math.max(top,y),size,move<0,w,h);
  }
  // Sparse rising pixels and short glints, independent of the illustrated scroll.
  for(let i=1;i<=29;i++){
