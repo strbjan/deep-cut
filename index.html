@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#080f1c">
 <title>DEEP CUT — Underwater Hip-Hop Arcade</title>
 <meta name="description" content="Sechs oder zehn Hip-Hop-Prompts. Je seltener dein gültiger Pick, desto mehr Punkte.">
-<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="ocean-pixel.webp" type="image/webp"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="depth-travel.css"><link rel="stylesheet" href="pixel-ocean.css">
+<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="ocean-pixel.webp" type="image/webp"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="depth-travel.css"><link rel="stylesheet" href="pixel-ocean.css?v=window-glow-3">
 <script type="module" src="game.js"></script>
 </head>
 <body>
@@ -18,7 +18,7 @@
       <input id="language-de" type="radio" name="language" value="de" checked><label for="language-de"><span class="flag flag-de" aria-hidden="true"></span><span class="language-code" aria-hidden="true">DE</span><span class="sr-only" lang="de">Deutsch</span></label>
       <input id="language-en" type="radio" name="language" value="en"><label for="language-en"><span class="flag flag-en" aria-hidden="true"></span><span class="language-code" aria-hidden="true">EN</span><span class="sr-only" lang="en">English</span></label>
     </fieldset>
-    <button type="button" class="link-button sound-toggle" id="sound" disabled aria-pressed="false" title="Original beat / originaler Beat" data-copy="sound">Beat</button>
+    <button type="button" class="link-button sound-toggle" id="sound" disabled aria-pressed="false" data-aria-copy="sound"><span data-copy="sound">Beat</span><small class="beat-off" aria-hidden="true" data-copy="soundOff">aus</small><small class="beat-on" aria-hidden="true" data-copy="soundOn">an</small><small class="beat-pending" aria-hidden="true" data-copy="soundReady">bereit</small></button>
     <button type="button" class="link-button" id="rules-open" data-copy="rules">Spielregeln</button>
   </div>
 </header>

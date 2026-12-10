@@ -4,7 +4,7 @@ export const LANGUAGE_KEY="deepcut-language-v1";
 export const ui={
  de:{
   meta:"Sechs oder zehn Hip-Hop-Fragen. Je seltener deine richtige Antwort, desto tiefer tauchst du.",
-  edition:"HIP-HOP UNTER WASSER",sound:"Beat",brand:"DEEP CUT Startseite",language:"Sprache",rules:"Spielregeln",questionMode:"Fragenmodus",openMode:"Mix",expertMode:"Nische",
+  edition:"HIP-HOP UNTER WASSER",sound:"Beat",soundOff:"aus",soundOn:"an",soundReady:"bereit",brand:"DEEP CUT Startseite",language:"Sprache",rules:"Spielregeln",questionMode:"Fragenmodus",openMode:"Mix",expertMode:"Nische",
   active:"TAUCHGANG AKTIV",pool:(n,k)=>`${n} FRAGEN · ${k} PRO TAUCHGANG`,
   length:"Tauchganglänge",dives:n=>`${n} Runden`,depth:"TAUCHTIEFE",points:n=>n===1?"1 Punkt":`${n} Punkte`,
   round:"RUNDE",pick:"Deine Antwort",submit:"Antwort prüfen",checking:"Prüfe …",skip:"Überspringen",hint:"Tipp anzeigen",
@@ -31,7 +31,7 @@ export const ui={
  },
  en:{
   meta:"Six or ten hip-hop questions. The rarer your valid answer, the deeper you dive.",
-  edition:"UNDERWATER HIP-HOP ARCADE",sound:"Beat",brand:"DEEP CUT home",language:"Language",rules:"How to play",questionMode:"Question mode",openMode:"Mix",expertMode:"Niche",
+  edition:"UNDERWATER HIP-HOP ARCADE",sound:"Beat",soundOff:"off",soundOn:"on",soundReady:"ready",brand:"DEEP CUT home",language:"Language",rules:"How to play",questionMode:"Question mode",openMode:"Mix",expertMode:"Niche",
   active:"DIVE ACTIVE",pool:(n,k)=>`${n} PROMPTS · ${k} PER DIVE`,
   length:"Dive length",dives:n=>`${n} rounds`,depth:"DIVE DEPTH",points:n=>n===1?"1 point":`${n} points`,
   round:"ROUND",pick:"Your pick",submit:"Lock in",checking:"Checking …",skip:"Skip",hint:"Show hint",

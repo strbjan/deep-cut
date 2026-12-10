@@ -1,5 +1,6 @@
 // Original, locally synthesized four-bar loop. No samples or media requests.
 const stepTime=60/85/4;
+export const BEAT_PREF="deepcut-beat-v1";
 const lightSequence=["mint","rose","violet","gold","rose","mint","gold","violet"];
 export function cabinPalette(bar,step){return lightSequence[(bar%4)*2+Number(step===10)];}
 const bass=(bar,step)=>{
@@ -15,7 +16,12 @@ export function bindBeat(button,stage){
  const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;
  if(!button||!Audio){if(button)button.hidden=true;return;}
  const motion=globalThis.matchMedia("(prefers-reduced-motion: reduce)");
- let ctx=null,bus=null,noise=null,userEnabled=false,timer=0,frame=0,beatEvents=[],next=0,tickIndex=0;
+ let ctx=null,bus=null,noise=null,userEnabled=true,timer=0,frame=0,beatEvents=[],next=0,tickIndex=0;
+ try{userEnabled=localStorage.getItem(BEAT_PREF)!=="off";}catch{/* Defaults on if storage is unavailable. */}
+ function setState(state){
+  button.dataset.state=state;
+  button.setAttribute("aria-pressed",String(state!=="off"));
+ }
  const stopTimers=()=>{
   clearInterval(timer);cancelAnimationFrame(frame);timer=frame=0;beatEvents=[];
   stage.classList.remove("beat-pulse");
@@ -23,6 +29,7 @@ export function bindBeat(button,stage){
  };
  function setup(){
   ctx=new Audio();
+  ctx.addEventListener("statechange",playIfReady);
   bus=ctx.createGain();bus.gain.value=.0001;
   const compressor=ctx.createDynamicsCompressor();
   compressor.threshold.value=-16;compressor.ratio.value=5;
@@ -95,20 +102,49 @@ export function bindBeat(button,stage){
   stopTimers();next=ctx.currentTime+.05;volume(.31);
   schedule();timer=setInterval(schedule,35);frame=requestAnimationFrame(paint);
  }
- button.addEventListener("click",async()=>{
-  if(userEnabled){userEnabled=false;button.setAttribute("aria-pressed","false");volume(.0001);stopTimers();return;}
+ function playIfReady(){
+  if(ctx?.state!=="running")return;
+  if(!userEnabled){ctx.suspend().catch(()=>{});return;}
+  if(document.hidden)return;
+  disarmGesture();
+  setState("playing");
+  if(!timer)begin();
+ }
+ function requestPlay(){
+  if(!userEnabled)return;
   try{
    if(!ctx)setup();
-   userEnabled=true;
-   await ctx.resume();
-   if(!userEnabled)return;
-   button.setAttribute("aria-pressed","true");begin();
-  }catch{userEnabled=false;button.setAttribute("aria-pressed","false");stopTimers();}
+   Promise.resolve(ctx.resume()).then(playIfReady,()=>{/* Await a user gesture if autoplay is blocked. */});
+  }catch{/* Controls and static cabin remain usable without audio. */}
+ }
+ function unlock(event){
+  // A click on the toggle is reserved for its own on/off action.
+  if(!userEnabled||!event.isTrusted||event.repeat||event.isComposing||event.target?.closest?.("#sound"))return;
+  if(event.type==="keydown"&&(event.ctrlKey||event.metaKey||event.altKey||["Alt","Control","Meta","Shift","Escape"].includes(event.key)))return;
+  if(navigator.userActivation?.isActive===false)return;
+  disarmGesture();requestPlay();
+ }
+ function armGesture(){
+  document.addEventListener("click",unlock,true);
+  document.addEventListener("keydown",unlock,true);
+ }
+ function disarmGesture(){
+  document.removeEventListener("click",unlock,true);
+  document.removeEventListener("keydown",unlock,true);
+ }
+ button.addEventListener("click",()=>{
+  userEnabled=!userEnabled;
+  try{localStorage.setItem(BEAT_PREF,userEnabled?"on":"off");}catch{/* In-memory preference. */}
+  if(userEnabled){setState("pending");armGesture();requestPlay();return;}
+  disarmGesture();setState("off");volume(.0001);stopTimers();
+  if(ctx?.state==="running")ctx.suspend().catch(()=>{});
  });
  button.disabled=false;
+ if(userEnabled){setState("pending");armGesture();requestPlay();}
+ else setState("off");
  document.addEventListener("visibilitychange",()=>{
   if(!userEnabled||!ctx)return;
   if(document.hidden){volume(.0001);stopTimers();}
-  else if(ctx.state==="running")begin();
+  else playIfReady();
  });
 }
