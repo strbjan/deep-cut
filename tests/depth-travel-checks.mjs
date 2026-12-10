@@ -31,7 +31,10 @@ assert.deepEqual(frames.at(-1),shipPose(1100,6000));assert.equal(frames.length,9
 assert.ok(frames.every(p=>Math.abs(p.y-46)<1.61),"craft stays near center");
 assert.ok(cameraTravel(180,1)>.55,"even a shallow scored dive moves at least half the viewport");
 assert.ok(cameraTravel(600,1)>.96,"a 60-point dive travels about a full viewport");
-assert.ok(cameraTravel(10000,10)+.75+1<15.4,"illustrated column still covers the frame at maximum depth");
+for(const height of [5.1,8,12]){
+ const shift=length=>.12+(height-1)*length/14;
+ assert.ok(shift(0)>=0 && shift(cameraTravel(10000,10))+1<height,"far painting covers the frame at both ends");
+}
 for(const maximum of [6000,10000]){
  const poses=Array.from({length:maximum/100+1},(_,i)=>shipPose(i*100,maximum));
  const x=poses.map(p=>p.x);

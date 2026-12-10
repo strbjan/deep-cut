@@ -97,19 +97,21 @@ export const locationWildlife={
  midnight:["angler","squid"],abyss:["isopod","octopus"],hadal:["snailfish","isopod"]
 };
 const wildlife={turtle,squid,angler,isopod,snailfish,octopus};
-export function paintSeaLife(ctx,w,h,seconds=0,zone="surface",waterline=0){
+export function paintSeaLife(ctx,w,h,seconds=0,zone="surface",waterline=0,travel=0){
  ctx.clearRect(0,0,w,h);
  const top=Math.max(0,Math.min(h,Math.round(waterline)));
  const waterHeight=h-top;
  if(waterHeight<12)return;
  const shallow=zone==="surface"||zone==="light", twilight=zone==="twilight";
  const deep=!shallow&&!twilight;
- const groups=shallow?7:twilight?5:3;
+ const groups=shallow?8:twilight?6:4;
+ // Near wildlife is tied to the water column, then swims across it on its own.
+ const vertical=(y,drift,pace)=>top+wrap(waterHeight*y+drift+travel*pace,waterHeight);
  for(let group=0;group<groups;group++){
-  const reverse=group%2===1,scale=group%4===0&&w>=310?2:1;
+  const reverse=group%2===1,scale=group===0&&w>=400?2:1;
   const speed=(group%3+3)*(reverse?-.84:1);
   const x=wrap(w*(.58+group*.177)+seconds*speed,w+120)-48;
-  const y=Math.max(top,top+waterHeight*(.10+group*.105)+Math.sin(seconds*.60+group)*3);
+  const y=vertical(.10+group*.094,Math.sin(seconds*.60+group)*3,.45+group%3*.10);
   const n=deep?3:group%3+4;
   for(let i=0;i<n;i++){
    const shift=reverse?1:-1;
@@ -122,19 +124,19 @@ export function paintSeaLife(ctx,w,h,seconds=0,zone="surface",waterline=0){
  if(!shallow){
   for(let i=0;i<(deep?5:4);i++){
    const pulse=Math.sin(seconds*.75+i*2);
-   const x=w*(.59+(i%3)*.131)+Math.sin(seconds*.58+i)*8;
-   const y=top+wrap(waterHeight*(.16+i*.172)-seconds*(1.1+i*.27),waterHeight);
+   const x=w*(.13+(i%4)*.23)+Math.sin(seconds*.58+i)*8;
+   const y=vertical(.16+i*.172,-seconds*(1.1+i*.27),.61);
    ctx.globalAlpha=(deep?.63:.76)+pulse*.13;
-   drawSprite(ctx,pulse>0?jellyA:jellyB,palettes.jelly,x,y,(w>=330&&i%3===0)?2:1);
+   drawSprite(ctx,pulse>0?jellyA:jellyB,palettes.jelly,x,y,(w>=400&&i===0)?2:1);
   }
  }
  const specimens=locationWildlife[zone]??locationWildlife.surface;
  for(let i=0;i<(shallow?2:4);i++){
   const species=specimens[i%specimens.length], sprite=wildlife[species];
-  const move=[6,-4,3,-7][i], size=w>260?(i%2===0?3:2):2;
+  const move=[6,-4,3,-7][i], size=w>260&&i%2===0?2:1;
   const x=wrap(w*(.10+i*.247)+seconds*move,w+100)-24;
   const low=species==="isopod"||species==="octopus";
-  const y=top+waterHeight*((low?.64:.23)+i*(low?.044:.13))+Math.sin(seconds*.79+i*2)*4;
+  const y=vertical((low?.64:.23)+i*(low?.044:.13),Math.sin(seconds*.79+i*2)*4,.65+i*.045);
   ctx.globalAlpha=low?.76:.93;
   if(species==="angler"){
    const glowX=Math.round(x+(move<0?10:7)*size),glowY=Math.round(y);
@@ -159,6 +161,7 @@ export function startSeaLife(canvas,zone){
  if(!canvas?.getContext||typeof window.requestAnimationFrame!=="function")return;
  const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
  const world=canvas.parentElement?.querySelector(".ocean-world");
+ const current=canvas.parentElement?.querySelector(".current-marker");
  const media=window.matchMedia("(prefers-reduced-motion: reduce)");
  let frame=0,lastPaint=-Infinity,origin=performance.now();
  function size(){
@@ -173,7 +176,9 @@ export function startSeaLife(canvas,zone){
   if(!size())return;
   const frame=canvas.getBoundingClientRect(), scene=world?.getBoundingClientRect();
   const waterline=scene&&frame.height?(scene.top-frame.top+scene.height*.059)*canvas.height/frame.height:0;
-  paintSeaLife(ctx,canvas.width,canvas.height,t,zone(),waterline);
+  const near=current?.getBoundingClientRect();
+  const travel=near&&frame.height?(near.top-frame.top)*canvas.height/frame.height:0;
+  paintSeaLife(ctx,canvas.width,canvas.height,t,zone(),waterline,travel);
  }
  function tick(now){
   frame=0;
