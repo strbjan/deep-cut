@@ -4,12 +4,24 @@ import {ui,formatters,getQuestionCopy,lookupFeedback,LANGUAGE_KEY} from "./i18n.
 import {createFactFeed,makeShipController,oceanZone} from "./depth-travel.js";
 import {depthFacts} from "./depth-facts-data.js";
 import {startSeaLife} from "./pixel-life.js";
+import {createOceanSpots,OCEAN_SPOTS,SPOT_KEY} from "./ocean-spots.js";
 import {bindBeat} from "./dive-beat.js";
 import {createRewardFX,rewardTier} from "./dive-rewards.js";
 
 const $=id=>document.getElementById(id);
 const factFeed=createFactFeed(depthFacts);
 const stage=$("dive-scene");
+let savedSpot;
+try{savedSpot=JSON.parse(localStorage.getItem(SPOT_KEY)||"null");}catch{/* In-memory site bag. */}
+const diveSites=createOceanSpots(savedSpot);
+function showDiveSite(){
+ const id=diveSites.current();
+ const art=$("ocean-location");
+ // Keep the site fixed while changing question mode, length or language.
+ if(stage.dataset.spot!==id){art.setAttribute("src","spot-"+id+".webp");stage.dataset.spot=id;}
+ $("dive-site").textContent=OCEAN_SPOTS[id][language];
+ try{localStorage.setItem(SPOT_KEY,JSON.stringify(diveSites.snapshot()));}catch{/* In-memory site bag. */}
+}
 bindBeat($("sound"),stage);
 const rewardFX=createRewardFX(stage,$("reward-pop"),$("reward-shade"));
 if(typeof ResizeObserver==="function"){
@@ -157,6 +169,7 @@ function shareText(){
 function renderCopy(){$("copied").textContent=copyState==="success"?t().copied:copyState==="fallback"?shareText():"";}
 function refreshLanguage(){
  document.documentElement.lang=language;
+ showDiveSite();
  document.querySelector('meta[name=description]').content=t().meta;
  $("language-"+language).checked=true;
  document.querySelectorAll("[data-copy]").forEach(el=>{el.textContent=t()[el.dataset.copy];});
@@ -193,7 +206,7 @@ $("guess-form").addEventListener("submit",async event=>{
 $("hint").addEventListener("click",()=>{hinted=true;$("hint").disabled=true;writeFeedback("hint");});
 $("skip").addEventListener("click",()=>record(null));
 $("next").addEventListener("click",()=>{if(round+1===rounds.length)end();else{round++;draw();$("guess").focus();}});
-$("restart").addEventListener("click",()=>{rewardFX.clear();round=0;results=[];finished=false;factFeed.reset();startRun();$("finish").hidden=true;$("play").hidden=false;copyState=null;renderCopy();draw();$("guess").focus();});
+$("restart").addEventListener("click",()=>{rewardFX.clear();round=0;results=[];finished=false;factFeed.reset();diveSites.advance();showDiveSite();startRun();$("finish").hidden=true;$("play").hidden=false;copyState=null;renderCopy();draw();$("guess").focus();});
 $("copy").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(shareText());copyState="success";}catch{copyState="fallback";}
  renderCopy();
@@ -227,4 +240,4 @@ $("question-mode").addEventListener("change",event=>{
 $("mode-open").checked=true;
 $("dive-6").checked=true;
 pending=readBag();startRun();draw();refreshLanguage();
-startSeaLife($("sea-life"),()=>oceanZone(resultScore()*10));
+startSeaLife($("sea-life"),()=>oceanZone(resultScore()*10),diveSites.current);

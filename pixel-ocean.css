@@ -256,3 +256,18 @@ body{background:var(--water-night)}
 .sound-toggle[data-state=pending]::before{background:#ffcf80;box-shadow:none}
 .sound-toggle small{font:800 .54em/1 var(--mono);letter-spacing:.045em;text-transform:uppercase;margin-inline-start:4px;color:#c5e0dc}
 .sound-toggle[aria-pressed=true] small{color:#dfff94}
+
+/* Site art drifts with the dive, then hands off to the shared deep ocean. */
+.dive-scene .ocean-location{
+ position:absolute;display:block;inset:0 auto auto 50%;z-index:0;
+ width:100%;height:166%;object-fit:cover;object-position:50% top;
+ image-rendering:pixelated;pointer-events:none;
+ opacity:clamp(0,calc(1 - var(--camera-travel,0) / 5.2),1);
+ transform:translate(-50%,calc(var(--camera-travel,0) * var(--scene-height) * -.23));
+ transition:transform var(--travel-ms) cubic-bezier(.36,.06,.22,1),opacity var(--travel-ms) ease;
+}
+.dive-scene[data-spot="ice"] .ocean-location{object-position:52% top}
+.dive-scene[data-spot="wreck"] .ocean-location{object-position:49% top}
+#dive-site{color:#d9f4f2;margin-top:3px;text-shadow:0 1px 5px #0a162b}
+#dive-site::before{content:"";display:inline-block;width:4px;height:4px;margin-right:6px;vertical-align:2px;background:#9bdce3}
+@media(prefers-reduced-motion:reduce){.dive-scene .ocean-location{transition:none}}

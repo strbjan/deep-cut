@@ -1,3 +1,4 @@
+import {OCEAN_SPOTS} from "./ocean-spots.js";
 const fishA=[
  "   hh          ",
  "  hhl    mm    ",
@@ -68,6 +69,50 @@ const octopus=[
  "     lhml      ","    lhmmml     ","   lhmmmmml    ","   lmgmmgml    "," llmmmmmmmml   ",
  "llmllmmlmmlmll ","ml lml lml lmml","l ml   ml    lml","  lml  ml   lml"
 ];
+// Original shallow-water silhouettes, independent of the depth fauna.
+const wildlifeNew={
+ seahorse:[
+  "     lhhll     ","    lmhhmmll   ","    lmhmggl    ","     mmlmhmmm  ",
+  "   hhmml   ll  ","  lmlhmml      "," lllmhmmml     ","   lmmmml      ",
+  "    lmmml      ","     lml       ","     lmm       ","    llml       ",
+  "   lml         ","   lml mm      ","    lllml      "
+ ],
+ ray:[
+  "        h       ","       hm      ","      hmhl     ","    hhmhmmhl   ",
+  "   hmmhgmhmhll "," llmhhmmmhmmhml","lmmmmmmmhmmml    ","  llllmlmll   ",
+  "      lml      ","       lmlml  ","         l  ll"
+ ],
+ seal:[
+  "             lhml    ","            lmhgml   ","    lhmmmmmlmhmmhml  ",
+  " lllhmmhmmmmlmhmmllml","lmmmlmmmmmmmmmmlmmml ",
+  " ll  lmmhmmmmmmllll  ","     lllmmlmllll     ","        lmll  lml    "
+ ],
+ crab:[
+  " mm           mm  ","hmmml       lmmmh "," lmmll     llmml  ","   ml hhhml ml    ",
+  "    lmhggmhl      ","  llmhhmmhmmll    "," lmlmmmmmmmmmll   "," ml llllllll lml  ",
+  "ll  ml   lm   ll "
+ ],
+ shark:[
+  "         lm               ","        lmml              ","       lmmml       hhh    ",
+  "      lmmmmll  hhhmmmhml  ","l    lhmmmmmmmhmmhmghmmml ",
+  "mlllhhmmhmmmmmmmmmmmmmmhml"," lllmmhmmmmhmmmmllllll  ",
+  "lml  llllllmmlml          ","          llllmml         ","              lll         "
+ ],
+ eel:[
+  "          lhhmmmmll     ","         lmml    lhl    ","  lll   lmml     lhl    ",
+  "llmmml lmhml    lhmhml  ","    lmmlhml     lmhmgml ","      lml        lmmmll "
+ ],
+ narwhal:[
+  "                   hhhh       ","                lmhmmmmhl     ",
+  "         lmhmmmhmhmmmgmhl hhhh"," ll   lmhmmmmmhmmmmmmhmlll",
+  "llmllmhmmmmmmmmhmmmhmmmmll    "," ll lmmmmmmhmmmmmmmmmmll      ",
+  "     llhmmmmllllmlmllll       ","               lmmll          "
+ ],
+ penguin:[
+  "             llh     ","           llhghm    ","        llhhlmmmhm   "," lll  lllhhhmhhhhmll ",
+  " lmlmlmhhmhhhml      ","   llmhlhmhmmll      ","     llllmlml        ","          lml        "
+ ],
+};
 const palettes={
  shoal:{m:"#62c9d6",h:"#b9f4e3",l:"#216c94",g:"#0b355c"},
  reef:{m:"#ed956d",h:"#ffcf9c",l:"#854b74",g:"#132b56"},
@@ -78,7 +123,15 @@ const palettes={
  angler:{m:"#556695",h:"#9abac9",l:"#273552",g:"#c8ff91"},
  isopod:{m:"#8f80b5",h:"#ced3eb",l:"#514875",g:"#eaffc6"},
  snailfish:{m:"#c3a9d8",h:"#eecbdf",l:"#6969a6",g:"#fffbe7"},
- octopus:{m:"#a663a3",h:"#e5a89e",l:"#675385",g:"#fdf2d9"}
+ octopus:{m:"#a663a3",h:"#e5a89e",l:"#675385",g:"#fdf2d9"},
+ seahorse:{m:"#d5a77e",h:"#ffe1a3",l:"#8a5969",g:"#133049"},
+ ray:{m:"#9189b4",h:"#d3b8c5",l:"#4b4575",g:"#24354c"},
+ seal:{m:"#8fa29a",h:"#ced3ba",l:"#456867",g:"#172e43"},
+ crab:{m:"#d47767",h:"#f6b08a",l:"#7d4b68",g:"#213549"},
+ shark:{m:"#78a5b1",h:"#c1d9d4",l:"#435f81",g:"#172c4a"},
+ eel:{m:"#93a36a",h:"#c5c78b",l:"#48646b",g:"#112e45"},
+ narwhal:{m:"#91aace",h:"#d0e9ed",l:"#516990",g:"#263d58"},
+ penguin:{m:"#e6e3cf",h:"#44536e",l:"#233957",g:"#edd37e"}
 };
 const fract=x=>x-Math.floor(x);
 const rand=(i,phase=0)=>fract(Math.sin(i*81.419+phase*37.81)*81328.378);
@@ -96,8 +149,8 @@ export const locationWildlife={
  surface:["turtle"],light:["turtle"],twilight:["squid"],
  midnight:["angler","squid"],abyss:["isopod","octopus"],hadal:["snailfish","isopod"]
 };
-const wildlife={turtle,squid,angler,isopod,snailfish,octopus};
-export function paintSeaLife(ctx,w,h,seconds=0,zone="surface",waterline=0,travel=0){
+const wildlife={turtle,squid,angler,isopod,snailfish,octopus,...wildlifeNew};
+export function paintSeaLife(ctx,w,h,seconds=0,zone="surface",waterline=0,travel=0,spot=null){
  ctx.clearRect(0,0,w,h);
  const top=Math.max(0,Math.min(h,Math.round(waterline)));
  const waterHeight=h-top;
@@ -130,12 +183,13 @@ export function paintSeaLife(ctx,w,h,seconds=0,zone="surface",waterline=0,travel
    drawSprite(ctx,pulse>0?jellyA:jellyB,palettes.jelly,x,y,(w>=400&&i===0)?2:1);
   }
  }
- const specimens=locationWildlife[zone]??locationWildlife.surface;
- for(let i=0;i<(shallow?2:4);i++){
+ const siteWildlife=shallow&&Object.hasOwn(OCEAN_SPOTS,spot)?OCEAN_SPOTS[spot].wildlife:null;
+ const specimens=siteWildlife??locationWildlife[zone]??locationWildlife.surface;
+ for(let i=0;i<(siteWildlife?siteWildlife.length:shallow?2:4);i++){
   const species=specimens[i%specimens.length], sprite=wildlife[species];
-  const move=[6,-4,3,-7][i], size=w>260&&i%2===0?2:1;
+  const move=[6,-4,3,-7][i], size=(w>260&&i%2===0)||(siteWildlife&&w>140&&i===0)?2:1;
   const x=wrap(w*(.10+i*.247)+seconds*move,w+100)-24;
-  const low=species==="isopod"||species==="octopus";
+  const low=species==="isopod"||species==="octopus"||species==="crab";
   const y=vertical((low?.64:.23)+i*(low?.044:.13),Math.sin(seconds*.79+i*2)*4,.65+i*.045);
   ctx.globalAlpha=low?.76:.93;
   if(species==="angler"){
@@ -157,7 +211,7 @@ export function paintSeaLife(ctx,w,h,seconds=0,zone="surface",waterline=0,travel
  ctx.globalAlpha=1;
 }
 
-export function startSeaLife(canvas,zone){
+export function startSeaLife(canvas,zone,spot=()=>null){
  if(!canvas?.getContext||typeof window.requestAnimationFrame!=="function")return;
  const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;
  const world=canvas.parentElement?.querySelector(".ocean-world");
@@ -178,7 +232,7 @@ export function startSeaLife(canvas,zone){
   const waterline=scene&&frame.height?(scene.top-frame.top+scene.height*.059)*canvas.height/frame.height:0;
   const near=current?.getBoundingClientRect();
   const travel=near&&frame.height?(near.top-frame.top)*canvas.height/frame.height:0;
-  paintSeaLife(ctx,canvas.width,canvas.height,t,zone(),waterline,travel);
+  paintSeaLife(ctx,canvas.width,canvas.height,t,zone(),waterline,travel,spot());
  }
  function tick(now){
   frame=0;
@@ -192,6 +246,10 @@ export function startSeaLife(canvas,zone){
   lastPaint=-Infinity;frame=window.requestAnimationFrame(tick);
  }
  if(typeof ResizeObserver==="function")new ResizeObserver(()=>paint(media.matches?0:(performance.now()-origin)/1000)).observe(canvas);
+ if(typeof MutationObserver==="function"){
+  const stage=canvas.closest(".dive-scene");
+  if(stage)new MutationObserver(()=>{if(media.matches)paint(0);}).observe(stage,{attributes:true,attributeFilter:["data-zone","data-spot"]});
+ }
  media.addEventListener?.("change",sync);
  document.addEventListener("visibilitychange",sync);
  sync();

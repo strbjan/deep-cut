@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#080f1c">
 <title>DEEP CUT — Underwater Hip-Hop Arcade</title>
 <meta name="description" content="Sechs oder zehn Hip-Hop-Prompts. Je seltener dein gültiger Pick, desto mehr Punkte.">
-<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="ocean-pixel.webp" type="image/webp"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="depth-travel.css"><link rel="stylesheet" href="pixel-ocean.css?v=window-glow-4">
+<link rel="icon" href="mark.svg"><link rel="preload" as="image" href="ocean-pixel.webp" type="image/webp"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="depth-travel.css"><link rel="stylesheet" href="pixel-ocean.css?v=expedition-spots-1">
 <script type="module" src="game.js"></script>
 </head>
 <body>
@@ -24,7 +24,7 @@
 </header>
 <main class="mission">
   <div class="telemetry wrap">
-    <div class="mission-id"><p class="label"><i></i> <span data-copy="active">TAUCHGANG AKTIV</span></p><p id="pool-size">DEEP CUT</p></div>
+    <div class="mission-id"><p class="label"><i></i> <span data-copy="active">TAUCHGANG AKTIV</span></p><p id="pool-size">DEEP CUT</p><p id="dive-site" aria-live="polite"></p></div>
     <div class="run-settings">
       <fieldset id="question-mode" class="dive-length mode-length">
         <legend data-copy="questionMode">Fragenmodus</legend>
@@ -42,6 +42,7 @@
   <div class="dive-scene" id="dive-scene">
   <div class="ocean-field" aria-hidden="true">
     <div class="ocean-world"><img class="ocean-panorama" alt="" src="ocean-pixel.webp" fetchpriority="high" decoding="async"></div>
+    <img class="ocean-location" id="ocean-location" alt="" fetchpriority="high" decoding="async">
     <div class="ocean-parallax"></div>
     <div class="current-marker"></div>
     <canvas class="sea-life" id="sea-life" aria-hidden="true"></canvas>
