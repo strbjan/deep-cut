@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {pool,OPEN_BAG_KEY} from "../pool.js";
+import {pool,OPEN_BAG_KEY,legacyBagKey} from "../pool.js";
 import {ui,getQuestionCopy,LANGUAGE_KEY} from "../i18n.js";
 import {questionCopy} from "../prompt-translations.js";
 import {readFileSync} from "node:fs";
@@ -36,13 +36,14 @@ globalThis.window={matchMedia:()=>({matches:true})};
 const cream=pool.find(q=>q.copy?.de.prompt==="Wer ist auf „C.R.E.A.M.“ zu hören?");
 assert.ok(cream);
 assert.deepEqual(cream.answers.map(a=>a.title),["Wu-Tang Clan","Method Man","Raekwon","Inspectah Deck","Buddha Monk"]);
-const memory=new Map([[OPEN_BAG_KEY,JSON.stringify(["title-the",cream.id,...pool.filter(q=>q.id!=="title-the"&&q.id!==cream.id).map(q=>q.id)])]]);
+const memory=new Map([[legacyBagKey("open"),JSON.stringify(["title-the",cream.id,...pool.filter(q=>q.id!=="title-the"&&q.id!==cream.id&&q.catalogRelease!==3).map(q=>q.id)])]]);
 
 globalThis.localStorage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};
 await import("../game.js");
 const activate=(id,name,event={})=>element(id).events[name](event);
 const setLang=value=>activate("language-switch","change",{target:{name:"language",value}});
 assert.equal(document.documentElement.lang,"de");
+assert.equal(element("pool-size").textContent,"700+ FRAGEN · 6 PRO TAUCHGANG");
 assert.match(element("prompt").textContent,/^Nenne .*„The“/);
 element("guess").value="The life of pablo";
 await activate("hint","click");
@@ -50,6 +51,7 @@ assert.match(element("feedback").textContent,/Max\. 60 Punkte/);
 const bagBefore=memory.get(OPEN_BAG_KEY);
 setLang("en");
 assert.equal(document.documentElement.lang,"en");
+assert.equal(element("pool-size").textContent,"700+ QUESTIONS · 6 PER DIVE");
 assert.equal(memory.get(LANGUAGE_KEY),"en");
 assert.equal(memory.get(OPEN_BAG_KEY),bagBefore);
 assert.match(element("prompt").textContent,/^Name a rap album.*“The”/);
@@ -81,4 +83,4 @@ for(let n=3;n<=6;n++){activate("skip","click");activate("next","click");}
 assert.equal(element("tracklist").children.length,6);
 assert.match(element("finish-score").textContent,/87 points/);
 assert.equal(element("tracklist").children[2].children[0].children[0].textContent,"Skipped");
-console.log("300 DE/EN questions covered; switching preserves prompt, bag, input and hint; Pablo scores, results translate.");
+console.log(pool.length+" DE/EN questions covered; switching preserves prompt, bag, input and hint; Pablo scores, results translate.");

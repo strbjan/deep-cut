@@ -485,14 +485,28 @@ export const pool = [...original,...more,...openQuestions,...expandedQuestions].
 export const RUN_LENGTH=6;
 export const RUN_LENGTHS=Object.freeze([RUN_LENGTH,10]);
 export const BAG_KEY="deepcut-prompt-bag-v1";
-export const OPEN_BAG_KEY="deepcut-open-bag-v2";
+export const OPEN_BAG_KEY="deepcut-open-bag-v3";
 const broadIds=new Set(["base-0","base-1","base-3","base-4","debut","rap-duos","duos-producer","producers-90s","instrumental","title-one-word","title-the","sequel","double-cd"]);
 const openIds=new Set([...openQuestions,...expandedQuestions.filter(q=>q.open)].map(q=>q.id));
 export const questionSets=Object.freeze({
  open:pool.filter(q=>broadIds.has(q.id)||openIds.has(q.id)),
  expert:pool.filter(q=>!broadIds.has(q.id)&&!openIds.has(q.id))
 });
-export function bagKey(mode){return mode==="expert"?"deepcut-expert-bag-v2":OPEN_BAG_KEY;}
+export function bagKey(mode){return mode==="expert"?"deepcut-expert-bag-v3":OPEN_BAG_KEY;}
+export function legacyBagKey(mode){return mode==="expert"?"deepcut-expert-bag-v2":"deepcut-open-bag-v2";}
+
+// A v2 save already knows which old questions were played. Keep its tail in
+// order and append the new volume once rather than rebuilding the old deck.
+export function upgradeBag(pending,eligible,rng=Math.random){
+ if(!Array.isArray(pending))return [];
+ const all=new Map(eligible.map(q=>[q.id,q]));
+ const queue=[...new Set(pending.filter(id=>all.has(id)))];
+ if(!queue.length)return queue;
+ const remaining=new Set(queue);
+ const additions=eligible.filter(q=>q.catalogRelease===3&&!remaining.has(q.id)).map(q=>q.id);
+ return [...queue,...vary(additions,all,rng)];
+}
+export const catalogBucket=Math.floor(pool.length/100)*100;
 export function shuffle(items,rng=Math.random){
  const result=[...items];
  for(let i=result.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[result[i],result[j]]=[result[j],result[i]];}

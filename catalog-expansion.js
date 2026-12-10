@@ -1,3 +1,4 @@
+import {compileVolumeTwo,volumeTitleChecks} from "./catalog-volume-two.js";
 // Distinct prompt types use explicit discographies and song credits. Free-form
 // year and discography categories can still be checked in Wikidata.
 const read = raw => raw.trim().split("\n").map(line => line.split("|"));
@@ -286,7 +287,7 @@ const titleFilters=[
  ["vol","eine Volumenangabe wie „Vol.“","a volume marker such as “Vol.”",s=>/\bvol(?:ume)?\.?\s+(?:\d+|[ivx]+)\b/iu.test(s)],
  ["parentheses","einen Zusatz in runden Klammern","a parenthetical subtitle",s=>/\([^()]+\)/u.test(s)]
 ];
-export const titleChecks=Object.freeze(Object.fromEntries(titleFilters.map(([id,,,test])=>[id,test])));
+export const titleChecks=Object.freeze({...Object.fromEntries(titleFilters.map(([id,,,test])=>[id,test])),...volumeTitleChecks});
 const titleQuestions=titleFilters.map(([type,de,en,test],i)=>{
  const entries=albums.filter(a=>test(a.title));
  return prompt("catalog-title-"+type,"title-rule",i<13,"album",
@@ -313,5 +314,5 @@ const geo=regionData.map(([id,de,en,hint,list],i)=>prompt("catalog-city-"+id,"sc
  ["SCENES · ORIGINS",`Name a rap act ${en}.`,"Solo acts and groups count if they grew up or established their career in that scene.",`Look at the scene around ${hint.split("/").at(-1)}.`],
  [...new Set(split(list).filter(name=>!name.endsWith(" OMIT")))].map(name=>actAnswer(name))));
 const compiled=[...eraQuestions,...discographyQuestions,...titleQuestions,...geo,...tracks,...pairQuestions];
-export const expandedQuestions=compiled;
+export const expandedQuestions=[...compiled,...compileVolumeTwo({prompt,actAnswer,discographies,albums})];
 

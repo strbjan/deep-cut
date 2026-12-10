@@ -44,7 +44,7 @@ globalThis.fetch=async (target,options)=>{
   }
   return Response.json({entities:Object.fromEntries(s.get("ids").split("|").filter(id=>data[id]).map(id=>[id,data[id]]))});
 };
-assert.equal(pool.filter(canLookupQuestion).length,152);
+assert.equal(pool.filter(canLookupQuestion).length,217);
 assert.equal(canLookupQuestion(q("double-cd")),false);
 assert.equal(canLookupQuestion({id:"toString"}),false);
 const the=q("title-the");
@@ -70,7 +70,7 @@ assert.equal((await resolveQuestionOnline(q("rza-prod"),"The Credits")).status,"
 assert.equal((await resolveQuestionOnline(the,"Offline")).messageKey,"lookupUnavailable");
 assert.equal((await resolveQuestionOnline(the,"Made-up record")).messageKey,"lookupNotFound");
 assert.equal((await resolveQuestionOnline(the," ")).messageKey,"lookupInvalid");
-console.log("152 covered prompts; The Life of Pablo, non-seed albums, title/artist, year, release type, genre, producer and failures verified.");
+console.log("217 covered prompts; The Life of Pablo, non-seed albums, title/artist, year, release type, genre, producer and failures verified.");
 
 assert.equal((await resolveQuestionOnline(q("catalog-year-2001"),"Stillmatic")).status,"accepted");
 assert.equal((await resolveQuestionOnline(q("catalog-year-2001"),"Illmatic")).status,"unverified");

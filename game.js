@@ -1,4 +1,4 @@
-import {questionSets,reserve,consume,bagKey,RUN_LENGTH} from "./pool.js";
+import {questionSets,reserve,consume,bagKey,legacyBagKey,upgradeBag,catalogBucket,RUN_LENGTH} from "./pool.js";
 import * as online from "./live.js";
 import {ui,formatters,getQuestionCopy,lookupFeedback,LANGUAGE_KEY} from "./i18n.js";
 import {createFactFeed,makeShipController,oceanZone} from "./depth-travel.js";
@@ -25,7 +25,13 @@ const t=()=>ui[language], number=n=>formatters[language].format(n), current=()=>
 const hasLookup=d=>online.canLookupQuestion?.(d)??Number.isInteger(d.onlineIndex);
 const lookup=(d,guess)=>online.resolveQuestionOnline?online.resolveQuestionOnline(d,guess):online.resolveOnline(d.onlineIndex,guess);
 
-function readBag(){try{return JSON.parse(localStorage.getItem(bagKey(activeMode))||"[]");}catch{return [];}}
+function readBag(){
+ try{
+  const fresh=localStorage.getItem(bagKey(activeMode));
+  if(fresh!==null&&fresh!==undefined)return JSON.parse(fresh);
+  return upgradeBag(JSON.parse(localStorage.getItem(legacyBagKey(activeMode))||"[]"),questionSets[activeMode]);
+ }catch{return [];}
+}
 function persistBag(){try{localStorage.setItem(bagKey(activeMode),JSON.stringify(pending));}catch{/* Still playable without storage. */}}
 function startRun(){
  if(activeMode!==selectedMode){activeMode=selectedMode;pending=readBag();}
@@ -33,7 +39,7 @@ function startRun(){
  rounds=next.rounds;pending=next.queue;persistBag();drawScale();
 }
 function drawScale(){
- $("pool-size").textContent=t().pool(questionSets[activeMode].length,rounds.length);
+ $("pool-size").textContent=t().pool(catalogBucket,rounds.length);
  const ticks=[];
  for(let meters=0;meters<=rounds.length*1000;meters+=250){
   const tick=document.createElement("span");
