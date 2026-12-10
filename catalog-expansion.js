@@ -62,13 +62,16 @@ Freddie Gibbs|Gangsta Gibbs|ESGN~2013;Shadow of a Doubt~2015;You Only Live 2wice
 Schoolboy Q|ScHoolboy Q|Setbacks~2011;Habits & Contradictions~2012;Oxymoron~2014;Blank Face LP~2016;Crash Talk~2019;Blue Lips~2024
 ` );
 
+// C.R.E.A.M. performers: RCA/Sony's official release metadata and audio
+// https://www.youtube.com/watch?v=OhVn19ICQZc
+// https://music.apple.com/us/song/1746566980
 const trackCredits = read(`
 Nuthin' but a "G" Thang|Dr. Dre;Snoop Dogg|1992|Nuthin But a G Thang;Nothin But a G Thang
 California Love|2Pac;Dr. Dre;Roger Troutman|1995
 Juicy|The Notorious B.I.G.|1994
 Lose Yourself|Eminem|2002
 Gin and Juice|Snoop Dogg|1993
-C.R.E.A.M.|Wu-Tang Clan|1993|CREAM
+C.R.E.A.M.|Wu-Tang Clan;Method Man;Raekwon;Inspectah Deck;Buddha Monk|1993|CREAM
 Ms. Jackson|OutKast|2000|Miss Jackson
 Work It|Missy Elliott|2002
 Doo Wop (That Thing)|Lauryn Hill|1998|Doo Wop;That Thing
@@ -137,6 +140,11 @@ const actAnswer=(name, detail="",year="")=>{
  "2Pac":["Tupac","Tupac Shakur","Makaveli","2 Pac"],
  "The Notorious B.I.G.":["Notorious BIG","Biggie","Biggie Smalls"],
  "Dr. Dre":["Dr Dre","Dre"],
+ "Wu-Tang Clan":["Wu Tang","Wu-Tang"],
+ "Method Man":["Meth","Clifford Smith"],
+ "Raekwon":["Raekwon the Chef","Rae","Corey Woods"],
+ "Inspectah Deck":["Inspectah","Deck","Rebel INS","Jason Hunter"],
+ "Buddha Monk":["Buddah Monk"],
  "Lauryn Hill":["Ms. Lauryn Hill"],
  "Grandmaster Flash and the Furious Five":["Grandmaster Flash & the Furious Five"],
  "The Sugarhill Gang":["Sugarhill Gang","Sugar Hill Gang"],

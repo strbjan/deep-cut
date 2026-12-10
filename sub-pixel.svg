@@ -1,67 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="104" height="44" viewBox="0 0 104 44" shape-rendering="crispEdges">
-  <title>DEEP CUT pixel-art DC-01 expedition submersible</title>
-  <!-- All boundaries are stepped on the sprite grid. No background or baked-in light beam. -->
-  <g fill="#071624">
-    <!-- Aft screw, shaft, stabilizer and underslung landing skids. -->
-    <path d="M5 15h6v4h3v3h9v8h-9v3h-3v4H5v-6h3v-4H3v-4h5v-3H5z"/>
-    <path d="M16 12h11v2h5v3h5v7H20v-4h-4zM25 29h14v10h-5v3H22v-4h3z"/>
-    <path d="M39 34h10v4h21v-4h9v7h-5v2H38v-4h1z"/>
-    <!-- Periscope and bridge. -->
-    <path d="M43 3h7v2h11v6H49v5h-6zM34 10h24v3h7v5h5v5H30v-7h4z"/>
-    <!-- Pressure hull and lamp housing. -->
-    <path d="M21 19h8v-4h9v-2h42v2h7v3h5v3h4v2h5v8h-5v2h-6v3h-8v2H34v-2h-8v-3h-5v-2h-4v-9h4z"/>
-  </g>
-  <g fill="#24434b">
-    <path d="M7 17h3v4h3v3h12v4H13v3h-3v4H7v-4h3v-4H5v-2h5v-4H7z"/>
-    <path d="M18 14h8v2h5v3h-7v3h-3v-4h-3zM27 33h9v5h-4v2h-8v-1h3z"/>
-    <path d="M42 35h5v5h25v-2h5v2h-4v1H40v-2h2zM45 5h4v2h10v2H47v6h-2z"/>
-  </g>
-  <path fill="#679b84" d="M7 17h3v2H7zM10 22h3v2h-3zM5 25h5v1H5zM10 28h3v2h-3zM7 33h3v2H7zM20 14h5v1h-5zM46 5h3v2h-2v4h-1zM50 7h8v1h-8zM41 39h5v1h-5zM49 40h20v1H49z"/>
-  <path fill="#8a923e" d="M36 12h21v3h6v4H32v-2h4z"/>
-  <path fill="#dbe67a" d="M37 12h18v2H37zM56 13h2v3h-2z"/>
-  <path fill="#395749" d="M38 15h11v3H38zM51 15h5v3h-5z"/>
-  <path fill="#76babe" d="M39 15h9v1h-9zM52 15h3v1h-3z"/>
-  <path fill="#47725a" d="M23 20h8v-3h8v-2h40v2h7v3h5v3h4v8h-6v3h-8v2H35v-2h-8v-3h-5v-2h-3v-5h4z"/>
-  <path fill="#827b38" d="M24 21h8v-3h8v-2h39v2h7v3h5v3h3v5h-6v3h-8v2H36v-2h-8v-3h-5v-2h-3v-2h4z"/>
-  <path fill="#c6a346" d="M24 22h8v-3h8v-2h39v2h7v3h5v2h3v4h-7v3h-8v1H37v-2h-8v-2h-5v-1h-3v-2h3z"/>
-  <path fill="#d4cb53" d="M25 22h8v-3h8v-2h37v2h8v3h5v2h2v3h-7v2h-8v1H38v-2h-8v-2h-5z"/>
-  <path fill="#e7e87a" d="M32 20h9v-2h35v1h8v2h5v2h-8v-1H39v1h-7z"/>
-  <path fill="#f3f49a" d="M42 18h29v1H42zM35 21h5v1h-5zM76 19h7v1h-7z"/>
-  <path fill="#366359" d="M36 33h44v1H36zM41 31h30v1H41zM83 31h4v1h-4z"/>
-  <!-- Aft mechanical vents and a small livery stripe. -->
-  <path fill="#564b31" d="M25 24h9v4h-9zM36 23h3v6h-3z"/>
-  <path fill="#32413a" d="M26 25h2v2h-2zM29 25h2v2h-2zM32 25h1v2h-1z"/>
-  <path fill="#c9934b" d="M37 23h2v5h-2zM40 23h1v4h-1zM80 31h3v1h-3z"/>
-  <!-- Portholes, each with a square specular glint. -->
-  <defs>
-    <g id="window">
-      <path fill="#716339" d="M2 0h8v2h2v7h-2v2H2V9H0V2h2z"/>
-      <path fill="#f6dfa0" d="M3 0h6v1h2v2h1v5h-1v2H9v1H3v-1H1V8H0V3h1V1h2z"/>
-      <path fill="#143543" d="M3 1h6v1h2v6h-1v1H9v1H3V9H2V8H1V3h1V2h1z"/>
-      <path fill="#255d65" d="M3 3h6v1h1v4H9v1H3V8H2V4h1z"/>
-      <path fill="#53b7af" d="M3 3h6v2h1v2H8v1H3V7H2V4h1z"/>
-      <path fill="#a2e8c5" d="M3 3h4v2H4v1H3z"/>
-      <path fill="#ddffdf" d="M3 3h2v1H3z"/>
-    </g>
-  </defs>
-  <!-- Riveted shoulder, green instrument glass and a stepped copper dive cage. -->
-  <path fill="#123545" d="M37 24h19v1H37zM37 30h18v1H37zM56 19h2v14h-2z"/>
-  <path fill="#f3c866" d="M57 18h2v3h-2zM57 33h2v2h-2z"/>
-  <path fill="#f7e28e" d="M45 32h3v1h-3zM49 32h6v1h-6zM60 33h2v1h-2z"/>
-  <use href="#window" x="61" y="21"/>
-  <use href="#window" x="75" y="21"/>
-  <path fill="#293d41" d="M42 24h2v1h-1v3h1v1h-2zM45 24h2v1h1v3h-1v1h-2zM49 27h2v1h-2zM52 24h3v5h-1v-4h-2z"/>
-  <path fill="#c77748" d="M41 35h5v2h-5zM71 35h5v2h-5zM46 39h25v2H46z"/>
-  <path fill="#ebaf68" d="M46 39h25v1H46zM41 35h4v1h-4zM72 35h4v1h-4z"/>
-  <path fill="#0c2531" d="M63 14h6v-3h4v2h4v3H63z"/>
-  <path fill="#6ba6a2" d="M68 13h3v-1h1v2h4v1h-8z"/>
-  <path fill="#87e8ae" d="M58 6h2v2h-2zM72 12h1v1h-1zM31 34h2v2h-2z"/>
-  <!-- Rivets, front searchlight and aft running light. -->
-  <path fill="#303e33" d="M33 20h1v1h-1zM41 19h1v1h-1zM69 19h1v1h-1zM84 21h1v1h-1zM89 25h2v2h-2zM31 30h1v1h-1zM39 33h1v1h-1zM77 33h1v1h-1z"/>
-  <path fill="#528d70" d="M93 24h6v6h-6z"/>
-  <path fill="#dae977" d="M94 25h5v4h-5z"/>
-  <path fill="#f6ffd4" d="M96 26h3v2h-3z"/>
-  <path fill="#d88b60" d="M19 24h3v3h-3z"/>
-  <path fill="#ffca82" d="M19 24h1v1h-1z"/>
-  <path fill="#ebf5a1" d="M58 6h2v2h-2z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="49" viewBox="0 0 116 49" shape-rendering="crispEdges">
+  <title>DC-02 copper deep-sea research submersible</title>
+  <!-- Stepped silhouette: forward acrylic cabin, rear machinery and twin skids. -->
+  <path fill="#071624" d="M5 22h7v-4h5v-6h10v-4h16V6h12v3h15V7h18v2h9v4h6v5h5v6h7v7h-5v5h-8v4h-9v3H79v3H31v-3H22v-3h-5v-5h-6v-8H5z"/>
+  <path fill="#142b39" d="M16 21h7v-6h8v-4h16V8h6v3h20V9h13v2h10v4h6v6h6v5h4v3h-5v6h-8v4h-8v2H78v3H33v-3h-8v-3h-6v-5h-6v-9h3z"/>
+  <path fill="#ac663d" d="M18 22h7v-6h8v-4h16v-2h3v2h24v-2h10v2h9v4h6v6h7v5h3v2h-6v5h-7v4h-9v1H32v-2h-8v-4h-5v-5h-6v-3h5z"/>
+  <path fill="#e18c46" d="M22 22h5v-6h8v-3h39v-2h13v2h7v4h6v5h7v3h-4v5h-6v5h-9v2H34v-2h-7v-4h-6v-4h-5v-2h6z"/>
+  <path fill="#ffd388" d="M27 17h8v-3h30v2H36v3h-7v6h-7v-2h5zM35 32h25v2H35zM56 12h10v1H56z"/>
+  <path fill="#b76339" d="M24 28h7v2h5v3h24v3H34v-2h-6v-4h-4zM86 34h10v-2h5v3h-4v3H86z"/>
+  <!-- Nose arch, front amber cabin, cold exterior glass. -->
+  <path fill="#ffb766" d="M67 16h6v-3h14v2h7v4h5v6h3v4h-6v4H66v-3h-4v-9h5z"/>
+  <path fill="#153d48" d="M68 17h6v-2h13v2h6v4h5v5h2v3h-6v2H68v-3h-4v-6h4z"/>
+  <path fill="#2b7680" d="M69 18h6v-2h12v2h5v4h5v5h-5v2H70v-2h-4v-4h3z"/>
+  <path fill="#65c7bb" d="M71 19h6v-2h9v2h5v3h5v3H84v-2h-8v4h-8v-4h3z"/>
+  <path fill="#a5efdc" d="M74 18h4v-1h8v1H80v2h-6zM70 21h3v2h-3z"/>
+  <path fill="#f3a557" d="M77 26h3v-4h5v4h4v-3h2v4h3v2H74v-2h3z"/>
+  <path fill="#ffcf82" d="M80 23h3v2h-3zM91 24h1v2h-1zM75 27h3v1h-3z"/>
+  <path fill="#397375" d="M71 30h25v1H71zM83 16h2v14h-2z"/>
+  <!-- Squared aft vents, port window and sonar antenna. -->
+  <path fill="#15404a" d="M24 22h9v-3h5v12h-9v-2h-5zM43 19h11v10H43zM40 11h8V7h9v2h-7v3H40z"/>
+  <path fill="#439589" d="M26 23h2v5h-2zm4-1h2v6h-2zm4-2h2v8h-2zM44 21h8v6h-8zM47 8h2v2h-2z"/>
+  <path fill="#9fe7ba" d="M45 22h4v2h-4zM28 22h3v1h-3zM54 8h3v1h-3z"/>
+  <path fill="#542f27" d="M55 19h3v12h-3zM59 20h3v8h-3z"/>
+  <path fill="#ffc273" d="M56 20h1v8h-1zM60 22h1v4h-1z"/>
+  <!-- Separate upper and lower headlights, rear rail and safety marks. -->
+  <path fill="#142c36" d="M103 20h8v5h-8zM104 30h7v5h-7zM29 36h5v3h44v-3h9v3h-6v3H32v-2h-3z"/>
+  <path fill="#68c7ad" d="M104 21h6v3h-6zM105 31h5v3h-5zM32 40h48v1H32z"/>
+  <path fill="#f6ffc9" d="M107 21h3v2h-3zM108 31h2v2h-2z"/>
+  <path fill="#f7e1a2" d="M37 15h2v2h-2zM42 15h2v2h-2zM48 15h2v2h-2zM54 15h2v2h-2zM31 38h3v1h-3zM83 37h3v1h-3z"/>
+  <path fill="#345762" d="M7 23h10v4H7zM13 21h3v8h-3z"/>
+  <path fill="#81b9b1" d="M8 23h5v1H8z"/>
 </svg>

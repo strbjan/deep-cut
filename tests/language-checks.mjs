@@ -33,7 +33,11 @@ for(const [attr,field] of [["data-copy","copy"],["data-aria-copy","ariaCopy"],["
 }
 globalThis.document={documentElement:{},getElementById:element,querySelector:element,querySelectorAll:s=>annotated[s],createElement:()=>new MockElement()};
 globalThis.window={matchMedia:()=>({matches:true})};
-const memory=new Map([[OPEN_BAG_KEY,JSON.stringify(["title-the",...pool.filter(q=>q.id!=="title-the").map(q=>q.id)])]]);
+const cream=pool.find(q=>q.copy?.de.prompt==="Wer ist auf „C.R.E.A.M.“ zu hören?");
+assert.ok(cream);
+assert.deepEqual(cream.answers.map(a=>a.title),["Wu-Tang Clan","Method Man","Raekwon","Inspectah Deck","Buddha Monk"]);
+const memory=new Map([[OPEN_BAG_KEY,JSON.stringify(["title-the",cream.id,...pool.filter(q=>q.id!=="title-the"&&q.id!==cream.id).map(q=>q.id)])]]);
+
 globalThis.localStorage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};
 await import("../game.js");
 const activate=(id,name,event={})=>element(id).events[name](event);
@@ -62,11 +66,19 @@ assert.equal(element("round-no").textContent,"RUNDE 01 / 06");
 assert.equal(element("progress").children.length,6);
 assert.equal(element("dive-length").disabled,true);
 activate("next","click");
-assert.match(element("prompt").textContent,/^Nenne /);
-for(let n=2;n<=6;n++){activate("skip","click");activate("next","click");}
-assert.equal(element("tracklist").children.length,6);
-assert.match(element("finish-score").textContent,/27 Punkte/);
+assert.equal(element("prompt").textContent,"Wer ist auf „C.R.E.A.M.“ zu hören?");
+element("guess").value="raekwon";
+await activate("guess-form","submit",{preventDefault(){}});
+assert.equal(element("result-title").textContent,"Raekwon");
+assert.equal(element("earned-points").textContent,"+60 Punkte");
+assert.equal(element("reward-score").textContent,"+60 Punkte");
+assert.equal(element("reward-pop").hidden,false);
+assert.equal(element("reward-pop").dataset.tier,"solid");
 setLang("en");
-assert.match(element("finish-score").textContent,/27 points/);
-assert.equal(element("tracklist").children[1].children[0].children[0].textContent,"Skipped");
+assert.equal(element("reward-score").textContent,"+60 points");
+activate("next","click");
+for(let n=3;n<=6;n++){activate("skip","click");activate("next","click");}
+assert.equal(element("tracklist").children.length,6);
+assert.match(element("finish-score").textContent,/87 points/);
+assert.equal(element("tracklist").children[2].children[0].children[0].textContent,"Skipped");
 console.log("300 DE/EN questions covered; switching preserves prompt, bag, input and hint; Pablo scores, results translate.");

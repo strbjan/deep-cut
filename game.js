@@ -5,11 +5,13 @@ import {createFactFeed,makeShipController,oceanZone} from "./depth-travel.js";
 import {depthFacts} from "./depth-facts-data.js";
 import {startSeaLife} from "./pixel-life.js";
 import {bindBeat} from "./dive-beat.js";
+import {createRewardFX,rewardTier} from "./dive-rewards.js";
 
 const $=id=>document.getElementById(id);
 const factFeed=createFactFeed(depthFacts);
 const stage=$("dive-scene");
 bindBeat($("sound"),stage);
+const rewardFX=createRewardFX(stage,$("reward-pop"),$("reward-shade"));
 if(typeof ResizeObserver==="function"){
  const updateViewport=()=>stage.style.setProperty("--scene-height",stage.clientHeight+"px");
  new ResizeObserver(updateViewport).observe(stage);updateViewport();
@@ -106,7 +108,7 @@ function draw(){
 function renderReveal(r){
  const a=r.answer;
  if(a){
-  $("tier").textContent=t()[a.online?"onlineAccepted":a.points>=86?"dusty":a.points>=65?"deepCut":a.points>=42?"solid":"classic"];
+  $("tier").textContent=t()[rewardTier(r)];
   $("result-title").textContent=a.title;
   $("result-meta").textContent=[a.artist,a.year,r.hinted?t().withHint:""].filter(Boolean).join(" · ");
  }else{
@@ -115,6 +117,9 @@ function renderReveal(r){
   $("result-meta").textContent=displayAnswer(deep)+" ("+t().points(deep.points)+")";
  }
  $("earned").textContent="+"+number(r.score*10)+" m";
+ $("earned-points").textContent="+"+t().points(r.score);
+ $("reward-score").textContent=$("earned-points").textContent;
+ $("reward-label").textContent=$("tier").textContent;
 }
 function record(a){
  if(results.length!==round||finished)return;
@@ -123,6 +128,7 @@ function record(a){
  results.push(r);progress();updateMode();writeFeedback();
  $("guess").disabled=true;$("submit").disabled=true;$("skip").disabled=true;$("hint").disabled=true;
  $("guess-form").hidden=true;$("reveal").hidden=false;renderReveal(r);
+ if(score)rewardFX.show(rewardTier(r));else rewardFX.clear();
  $("play").setAttribute("data-revealed","");$("play").setAttribute("aria-labelledby","result-title");
  $("next").focus();
 }
@@ -181,7 +187,7 @@ $("guess-form").addEventListener("submit",async event=>{
 $("hint").addEventListener("click",()=>{hinted=true;$("hint").disabled=true;writeFeedback("hint");});
 $("skip").addEventListener("click",()=>record(null));
 $("next").addEventListener("click",()=>{if(round+1===rounds.length)end();else{round++;draw();$("guess").focus();}});
-$("restart").addEventListener("click",()=>{round=0;results=[];finished=false;factFeed.reset();startRun();$("finish").hidden=true;$("play").hidden=false;copyState=null;renderCopy();draw();$("guess").focus();});
+$("restart").addEventListener("click",()=>{rewardFX.clear();round=0;results=[];finished=false;factFeed.reset();startRun();$("finish").hidden=true;$("play").hidden=false;copyState=null;renderCopy();draw();$("guess").focus();});
 $("copy").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(shareText());copyState="success";}catch{copyState="fallback";}
  renderCopy();

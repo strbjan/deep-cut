@@ -54,12 +54,17 @@
         <div class="sub-drift">
           <div class="sub-beam"></div>
           <div class="sub-beam beam-secondary"></div>
+          <div class="cabin-ray"></div>
           <div class="sub-sonar"></div>
           <div class="sub-exhaust"><i></i><i></i><i></i><i></i></div>
-          <img class="sub-sprite" src="sub-pixel.svg" width="104" height="44" alt="" decoding="async">
-          <i class="sub-rotor"></i><i class="sub-lights"></i>
+          <img class="sub-sprite" src="sub-pixel.svg" width="116" height="49" alt="" decoding="async">
+          <i class="sub-rotor"></i><i class="sub-lights"></i><i class="cabin-pulse"></i>
         </div>
       </div>
+    </div>
+    <div class="reward-shade" id="reward-shade" aria-hidden="true"></div>
+    <div class="reward-pop" id="reward-pop" hidden aria-hidden="true">
+      <span id="reward-label"></span><strong id="reward-score"></strong>
     </div>
   </div>
   <div class="prompt-stage wrap">
@@ -77,8 +82,8 @@
         <p id="feedback" aria-live="polite" hidden></p>
         </div>
         <section id="reveal" aria-labelledby="result-title" hidden>
-          <div class="reveal-head"><div><p class="label" id="tier">DEEP CUT</p><h3 id="result-title"></h3><div id="result-meta"></div></div><strong id="earned"></strong></div>
-          <button type="button" class="primary next" id="next" aria-describedby="earned">Nächste Runde</button>
+          <div class="reveal-head"><div><p class="label" id="tier">DEEP CUT</p><h3 id="result-title"></h3><div id="result-meta"></div></div><div class="earned-readout"><strong id="earned"></strong><small id="earned-points"></small></div></div>
+          <button type="button" class="primary next" id="next" aria-describedby="earned earned-points">Nächste Runde</button>
         </section>
       </div>
     </section>
