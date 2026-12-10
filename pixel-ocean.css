@@ -223,41 +223,33 @@ body{background:var(--water-night)}
 .reward-pop[data-tier=dusty]{--reward-tone:#ffe486}
 .earned-readout{display:grid;justify-items:end;gap:3px;white-space:nowrap}
 .earned-readout small{color:#d1ede9;font:750 .7rem/1.15 var(--mono)}
-/* Real lit panes and short colored cabin spill; no whole-scene effects. */
-.dive-scene{--cabin-key:#ffd677;--cabin-fill:#ffb36b}
-.dive-scene[data-beat-palette="mint"]{--cabin-key:#46fac4;--cabin-fill:#5ec7ff}
-.dive-scene[data-beat-palette="rose"]{--cabin-key:#ff52c2;--cabin-fill:#ed91ff}
-.dive-scene[data-beat-palette="violet"]{--cabin-key:#a777ff;--cabin-fill:#7f86ff}
-.dive-scene[data-beat-palette="gold"]{--cabin-key:#ffe47c;--cabin-fill:#ff9968}
-.cabin-pulse,.cabin-ray{position:absolute;pointer-events:none}
+/* Keep lights inside and just around the glass. The rest of the sea never flashes. */
+.dive-scene{--cabin-key:#71f2bb;--cabin-fill:#94d4ff}
+.dive-scene[data-beat-palette="rose"]{--cabin-key:#ff91c7;--cabin-fill:#ffd994}
+.dive-scene[data-beat-palette="violet"]{--cabin-key:#b396ff;--cabin-fill:#97dfff}
+.dive-scene[data-beat-palette="gold"]{--cabin-key:#ffe099;--cabin-fill:#ffc0bf}
+.cabin-pulse,.cabin-ray{position:absolute;pointer-events:none;opacity:0}
 .cabin-pulse{
- z-index:2;inset:30.6% 14.5% 37.6% 55%;opacity:.87;isolation:isolate;
+ z-index:2;inset:30.6% 14.5% 37.6% 55%;
+ background:linear-gradient(90deg,var(--cabin-key) 0%,var(--cabin-key) 48%,transparent 48%,transparent 53%,var(--cabin-fill) 53%);
  clip-path:polygon(0 42%,12% 42%,12% 20%,31% 20%,31% 4%,71% 4%,71% 17%,84% 17%,84% 38%,96% 38%,96% 64%,100% 64%,100% 82%,88% 82%,88% 100%,11% 100%,11% 81%,0 81%)
 }
-.cabin-pulse::before,.cabin-pulse::after{
- content:"";position:absolute;inset:0 auto 0 0;width:50%;background-color:var(--cabin-key);
- box-shadow:inset 0 -3px 0 #67345940,inset 0 2px 0 #fff3bd9e;
- transition:background-color .3s ease
-}
-.cabin-pulse::after{left:54%;width:46%;background-color:var(--cabin-fill)}
 .cabin-ray{
- z-index:-1;inset:42% -20% -74% 48%;opacity:.58;
- background:linear-gradient(176deg,var(--cabin-key) 4%,color-mix(in srgb,var(--cabin-key) 78%,transparent) 27%,transparent 91%);
+ z-index:-1;inset:42% -20% -74% 48%;
+ background:linear-gradient(154deg,color-mix(in srgb,var(--cabin-key) 77%,transparent),transparent 79%);
  clip-path:polygon(18% 0,38% 0,44% 15%,53% 15%,63% 31%,70% 31%,82% 48%,90% 48%,100% 65%,71% 100%,53% 80%,46% 80%,38% 63%,31% 63%,21% 47%,14% 47%,6% 32%)
 }
 .cabin-ray-side{
- inset:43% 18% -67% 26%;opacity:.42;
- background:linear-gradient(186deg,var(--cabin-fill) 4%,color-mix(in srgb,var(--cabin-fill) 70%,transparent) 29%,transparent 90%);
+ inset:43% 18% -67% 26%;
+ background:linear-gradient(215deg,color-mix(in srgb,var(--cabin-fill) 74%,transparent),transparent 75%);
  clip-path:polygon(72% 0,90% 0,94% 19%,82% 29%,75% 29%,70% 46%,59% 46%,50% 62%,39% 62%,31% 79%,23% 79%,11% 100%,0 77%,11% 58%,20% 58%,33% 40%,42% 40%,53% 25%,62% 25%)
 }
 .dive-scene.beat-pulse .cabin-pulse{animation:cabin-bass .72s ease-in-out}
 .dive-scene.beat-pulse .cabin-ray{animation:cabin-bloom .72s ease-in-out}
-.dive-scene.beat-pulse .cabin-ray-side{animation:cabin-side-bloom .72s ease-in-out}
 /* Individual scale composes with the older drift transform and separate camera bank. */
 .dive-scene.beat-pulse .sub-drift{animation:pixel-idle 2.45s steps(6,end) infinite,body-bass .66s cubic-bezier(.22,.62,.44,1)}
-@keyframes cabin-bass{0%,100%{opacity:.87}32%{opacity:.98}57%{opacity:.94}}
-@keyframes cabin-bloom{0%,100%{opacity:.58}34%{opacity:.84}59%{opacity:.72}}
-@keyframes cabin-side-bloom{0%,100%{opacity:.42}34%{opacity:.69}59%{opacity:.57}}
+@keyframes cabin-bass{0%,100%{opacity:0}29%{opacity:.61}51%{opacity:.39}}
+@keyframes cabin-bloom{0%,100%{opacity:0}34%{opacity:.58}59%{opacity:.36}}
 @keyframes body-bass{0%,100%{scale:1}25%{scale:1.027 1.021}50%{scale:1.012 1.008}}
 .sound-toggle .beat-on,.sound-toggle .beat-pending,.sound-toggle[aria-pressed=true] .beat-off{display:none}
 .sound-toggle[data-state=playing] .beat-on,.sound-toggle[data-state=pending] .beat-pending{display:inline}
