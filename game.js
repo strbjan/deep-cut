@@ -30,7 +30,11 @@ if(typeof ResizeObserver==="function"){
 }
 const steer=makeShipController(stage,document.querySelector(".sub"),document.querySelector(".sub-body"));
 let round=0, results=[], hinted=false, finished=false, checking=false, rounds=[], pending=[], selectedLength=RUN_LENGTH;
-let feedbackState=null,copyState=null,selectedMode="open",activeMode="open";
+let feedbackState=null,copyState=null;
+const MODE_KEY="deepcut-question-mode-v1";
+let selectedMode="open";
+try{if(localStorage.getItem(MODE_KEY)==="expert")selectedMode="expert";}catch{/* In-memory mode. */}
+let activeMode=selectedMode;
 let language="de";
 try{if(localStorage.getItem(LANGUAGE_KEY)==="en")language="en";}catch{/* In-memory language. */}
 const t=()=>ui[language], number=n=>formatters[language].format(n), current=()=>getQuestionCopy(rounds[round],language);
@@ -232,12 +236,14 @@ $("question-mode").addEventListener("change",event=>{
  const mode=event.target.value;
  if(!Object.hasOwn(questionSets,mode)||selectedMode===mode)return;
  selectedMode=mode;
+ try{localStorage.setItem(MODE_KEY,mode);}catch{/* In-memory mode. */}
  if(finished)return;
  // The current question wasn't played. Keep it at the front of its own bag.
  pending=[rounds[0].id,...pending];persistBag();
  startRun();draw();
 });
-$("mode-open").checked=true;
+$("mode-open").checked=selectedMode==="open";
+$("mode-expert").checked=selectedMode==="expert";
 $("dive-6").checked=true;
 pending=readBag();startRun();draw();refreshLanguage();
 startSeaLife($("sea-life"),()=>oceanZone(resultScore()*10),diveSites.current);
