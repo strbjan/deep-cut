@@ -15,4 +15,7 @@ assert.notDeepEqual(a,render(1.25,"surface"));
 assert.notDeepEqual(a,render(0,"twilight"));
 assert.notDeepEqual(a,render(2500,"hadal",160,280));
 assert.ok(render(2,"surface",440,275,68).every(([,y])=>y>=68),"sprites stay below the illustrated waterline");
+for(const [zone,color] of Object.entries({surface:"#7ba67b",twilight:"#b3699b",midnight:"#556695",abyss:"#a663a3",hadal:"#c3a9d8"})){
+ assert.ok(render(0,zone).some(r=>r[4]===color),`missing signature wildlife for ${zone}`);
+}
 console.log("Animated scenes draw stable integer-pixel sprites, change over time, and vary across depth zones.");

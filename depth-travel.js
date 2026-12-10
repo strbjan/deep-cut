@@ -6,7 +6,7 @@ export const cameraTravel=(depth, scoredDives)=>depth/1050+scoredDives*.40;
 export function shipPose(depth,maximum){
  const meters=clamp(depth,0,maximum), x=sideAt(meters);
  return {
-  x,y:49+1.6*Math.sin(meters/1030),
+  x,y:46+1.6*Math.sin(meters/1030),
   bank:(4+2*Math.sin(meters/600))*Math.min(1,meters/230),turn:0,
   pan:(x-50)/25, camera:meters/10000
  };

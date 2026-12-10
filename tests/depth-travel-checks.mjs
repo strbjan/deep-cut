@@ -28,16 +28,16 @@ assert.equal(oceanZone(6000),"hadal");
 const frames=travelFrames(250,1100,6000);
 assert.deepEqual(frames[0],shipPose(250,6000));
 assert.deepEqual(frames.at(-1),shipPose(1100,6000));assert.equal(frames.length,9);
-assert.ok(frames.every(p=>Math.abs(p.y-49)<1.61),"craft stays near center");
+assert.ok(frames.every(p=>Math.abs(p.y-46)<1.61),"craft stays near center");
 assert.ok(cameraTravel(180,1)>.55,"even a shallow scored dive moves at least half the viewport");
 assert.ok(cameraTravel(600,1)>.96,"a 60-point dive travels about a full viewport");
-assert.ok(cameraTravel(10000,10)+.55+1<15.4,"illustrated column still covers the frame at maximum depth");
+assert.ok(cameraTravel(10000,10)+.75+1<15.4,"illustrated column still covers the frame at maximum depth");
 for(const maximum of [6000,10000]){
  const poses=Array.from({length:maximum/100+1},(_,i)=>shipPose(i*100,maximum));
  const x=poses.map(p=>p.x);
  assert.ok(Math.max(...x)-Math.min(...x)<4.4,"craft must stay in a narrow lane");
  assert.ok(poses.every((p,i)=>!i||p.camera>poses[i-1].camera),"camera advances every scored increment");
- assert.ok(poses.every(p=>Math.abs(p.y-49)<1.61));
+ assert.ok(poses.every(p=>Math.abs(p.y-46)<1.61));
  assert.ok(poses.every(p=>p.turn===0&&Math.abs(p.bank)<=6),"hover without turning or banking sharply");
  assert.ok(x.some((v,i)=>i>0&&v>x[i-1])&&x.some((v,i)=>i>0&&v<x[i-1]),"tiny lateral hover goes both ways");
 }

@@ -42,11 +42,43 @@ const jellyB=[
  "     m   l   ",
  "   l         "
 ];
+// Each depth band has an identifiable silhouette, not just a recolored shoal.
+const turtle=[
+ "      lll        ","    lmmhhmml  ml ","   lmhmmmmhmllmml","lllmhmhmmhmmmmmml",
+ "lllmmmmhmmmmllg  ","   lmmmmmmml     ","   hhlmllhhl     ","    lml   lml    "
+];
+const squid=[
+ "           hhl   ","         hhmml   ","    mmmmhmmllmm  ","l llmmmmmmhmmml  ",
+ " lmllmmmmlmmgml  ","  lml lmmmmmm    ","l    ml mmll     "," llll  lll       "
+];
+const angler=[
+ "      mmghg      ","      ml         ","      mlllmmm    ","l    lmmmmmmml   ",
+ "lmlmmmhmmmmmmml  ","lmlmmlmmmgmmhml  "," lllmmlmmmmllllll","    lmmllllhhhhhl",
+ "     lmmmlmmmmmml","       llllllll  "
+];
+const isopod=[
+ "   lhhhllhhhll  ","  lhmhmhmhmhmhl "," lhmhmhmhmhmhmhl"," lmmmlmmmlmmmml ",
+ "  llllllllllll  "," l l l l l l l  "," l l l l l l l  "
+];
+const snailfish=[
+ "   lllmmmhlhml   ","   lhmmmhmhmmml  "," lllmmmmmhmmgmml "," lmmllmmmmmmmml  ",
+ "lllml  lmmmmll   ","  llmllmml       ","    llll         "
+];
+const octopus=[
+ "     lhml      ","    lhmmml     ","   lhmmmmml    ","   lmgmmgml    "," llmmmmmmmml   ",
+ "llmllmmlmmlmll ","ml lml lml lmml","l ml   ml    lml","  lml  ml   lml"
+];
 const palettes={
  shoal:{m:"#62c9d6",h:"#b9f4e3",l:"#216c94",g:"#0b355c"},
  reef:{m:"#ed956d",h:"#ffcf9c",l:"#854b74",g:"#132b56"},
  deep:{m:"#4671a8",h:"#81a8dc",l:"#1c355d",g:"#aaf7bd"},
- jelly:{m:"#887fce",h:"#bbd0fd",l:"#7192c1",g:"#d2fffb"}
+ jelly:{m:"#887fce",h:"#bbd0fd",l:"#7192c1",g:"#d2fffb"},
+ turtle:{m:"#7ba67b",h:"#eff0a1",l:"#568256",g:"#123543"},
+ squid:{m:"#b3699b",h:"#f0b5b3",l:"#715689",g:"#fdffd4"},
+ angler:{m:"#556695",h:"#9abac9",l:"#273552",g:"#c8ff91"},
+ isopod:{m:"#8f80b5",h:"#ced3eb",l:"#514875",g:"#eaffc6"},
+ snailfish:{m:"#c3a9d8",h:"#eecbdf",l:"#6969a6",g:"#fffbe7"},
+ octopus:{m:"#a663a3",h:"#e5a89e",l:"#675385",g:"#fdf2d9"}
 };
 const fract=x=>x-Math.floor(x);
 const rand=(i,phase=0)=>fract(Math.sin(i*81.419+phase*37.81)*81328.378);
@@ -60,6 +92,11 @@ function drawSprite(ctx,rows,palette,x,y,scale,flip=false){
  }
 }
 
+export const locationWildlife={
+ surface:["turtle"],light:["turtle"],twilight:["squid"],
+ midnight:["angler","squid"],abyss:["isopod","octopus"],hadal:["snailfish","isopod"]
+};
+const wildlife={turtle,squid,angler,isopod,snailfish,octopus};
 export function paintSeaLife(ctx,w,h,seconds=0,zone="surface",waterline=0){
  ctx.clearRect(0,0,w,h);
  const top=Math.max(0,Math.min(h,Math.round(waterline)));
@@ -90,6 +127,21 @@ export function paintSeaLife(ctx,w,h,seconds=0,zone="surface",waterline=0){
    ctx.globalAlpha=(deep?.63:.76)+pulse*.13;
    drawSprite(ctx,pulse>0?jellyA:jellyB,palettes.jelly,x,y,(w>=330&&i%3===0)?2:1);
   }
+ }
+ const specimens=locationWildlife[zone]??locationWildlife.surface;
+ for(let i=0;i<(shallow?2:4);i++){
+  const species=specimens[i%specimens.length], sprite=wildlife[species];
+  const move=[6,-4,3,-7][i], size=w>260?(i%2===0?3:2):2;
+  const x=wrap(w*(.10+i*.247)+seconds*move,w+100)-24;
+  const low=species==="isopod"||species==="octopus";
+  const y=top+waterHeight*((low?.64:.23)+i*(low?.044:.13))+Math.sin(seconds*.79+i*2)*4;
+  ctx.globalAlpha=low?.76:.93;
+  if(species==="angler"){
+   const glowX=Math.round(x+(move<0?10:7)*size),glowY=Math.round(y);
+   ctx.fillStyle="#caff9a";ctx.globalAlpha=.23;
+   ctx.fillRect(glowX-2,Math.max(top,glowY-2),size+4,size+4);ctx.globalAlpha=.95;
+  }
+  drawSprite(ctx,sprite,palettes[species],x,Math.max(top,y),size,move<0);
  }
  // Sparse rising pixels and short glints, independent of the illustrated scroll.
  for(let i=1;i<=29;i++){

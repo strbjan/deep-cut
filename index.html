@@ -18,12 +18,13 @@
       <input id="language-de" type="radio" name="language" value="de" checked><label for="language-de"><span class="flag flag-de" aria-hidden="true"></span><span class="language-code" aria-hidden="true">DE</span><span class="sr-only" lang="de">Deutsch</span></label>
       <input id="language-en" type="radio" name="language" value="en"><label for="language-en"><span class="flag flag-en" aria-hidden="true"></span><span class="language-code" aria-hidden="true">EN</span><span class="sr-only" lang="en">English</span></label>
     </fieldset>
+    <button type="button" class="link-button sound-toggle" id="sound" aria-pressed="false" title="Original beat / originaler Beat" data-copy="sound">Beat</button>
     <button type="button" class="link-button" id="rules-open" data-copy="rules">Spielregeln</button>
   </div>
 </header>
 <main class="mission">
   <div class="telemetry wrap">
-    <div class="mission-id"><p class="label"><i></i> <span data-copy="active">TAUCHGANG AKTIV</span></p><p id="pool-size">56 PROMPTS · 6 PRO TAUCHGANG</p></div>
+    <div class="mission-id"><p class="label"><i></i> <span data-copy="active">TAUCHGANG AKTIV</span></p><p id="pool-size">DEEP CUT</p></div>
     <div class="run-settings">
       <fieldset id="question-mode" class="dive-length mode-length">
         <legend data-copy="questionMode">Fragenmodus</legend>
@@ -36,7 +37,7 @@
         <input id="dive-10" type="radio" name="dive-length" value="10"><label for="dive-10" data-dives="10">10 Runden</label>
       </fieldset>
     </div>
-    <div class="session"><span class="label" data-copy="depth">TAUCHTIEFE</span><strong id="score">0</strong><span> m</span><span id="point-score" class="points-readout">0 Punkte</span></div>
+    <div class="session"><span class="label" data-copy="depth">TAUCHTIEFE</span><strong id="score">0</strong><span> m</span><span id="point-score" class="points-readout">0 Punkte</span><span id="dive-zone">OBERFLÄCHE</span></div>
   </div>
   <div class="dive-scene" id="dive-scene">
   <div class="ocean-field" aria-hidden="true">
@@ -52,21 +53,20 @@
       <div class="sub-body">
         <div class="sub-drift">
           <div class="sub-beam"></div>
+          <div class="sub-beam beam-secondary"></div>
           <div class="sub-sonar"></div>
           <div class="sub-exhaust"><i></i><i></i><i></i><i></i></div>
           <img class="sub-sprite" src="sub-pixel.svg" width="104" height="44" alt="" decoding="async">
+          <i class="sub-rotor"></i><i class="sub-lights"></i>
         </div>
       </div>
-    </div>
-    <div class="scene-controls" id="scene-controls" hidden>
-      <span class="scene-gain" id="scene-gain" aria-hidden="true"></span>
-      <button type="button" class="primary next" id="next" aria-describedby="earned">Nächste Runde</button>
     </div>
   </div>
   <div class="prompt-stage wrap">
     <section class="panel" id="play" aria-labelledby="prompt">
       <div class="panel-head"><span class="label" id="category">DEEP CUT</span><span id="round-no">RUNDE 01 / 06</span></div>
       <div class="panel-content">
+        <div class="active-prompt">
         <h2 id="prompt">Tauchgang wird geladen …</h2>
         <p id="prompt-detail" class="prompt-detail"></p>
         <form id="guess-form">
@@ -75,8 +75,10 @@
         </form>
         <div class="round-actions"><button type="button" class="link-button" id="skip" data-copy="skip">Überspringen</button><button type="button" class="link-button" id="hint" data-copy="hint">Tipp anzeigen</button><span id="lookup-mode" class="mode-note"></span></div>
         <p id="feedback" aria-live="polite" hidden></p>
+        </div>
         <section id="reveal" aria-labelledby="result-title" hidden>
           <div class="reveal-head"><div><p class="label" id="tier">DEEP CUT</p><h3 id="result-title"></h3><div id="result-meta"></div></div><strong id="earned"></strong></div>
+          <button type="button" class="primary next" id="next" aria-describedby="earned">Nächste Runde</button>
         </section>
       </div>
     </section>
@@ -95,7 +97,6 @@
       <a id="fact-source" href="https://oceanexplorer.noaa.gov/" target="_blank" rel="noopener noreferrer"></a>
     </aside>
     <div class="dive-dock">
-    <div class="dive-status"><span class="zone-dot" aria-hidden="true"></span><span id="dive-zone">OBERFLÄCHE</span></div>
     <ol id="progress" data-aria-copy="progress" aria-label="Rundenfortschritt"></ol>
     </div>
   </div>
