@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {rewardTier,shadowFrames} from "../dive-rewards.js";
 import {pool,reserve,consume,RUN_LENGTH,questionSets} from "../pool.js";
 let randomState=42;
 const rng=()=>{randomState=(1664525*randomState+1013904223)>>>0;return randomState/2**32;};
@@ -71,3 +72,20 @@ for (const options of Object.values(questionSets)) {
  for(let i=1;i<rounds.length;i++) if(rounds[i].family) assert.notEqual(rounds[i].family,rounds[i-1].family);
 }
 console.log("233 distinct new prompts in six families; no back-to-back matching new families in a fresh seeded run.");
+
+const credits=pool.filter(q=>q.family==="track-credit");
+assert.ok(credits.length>30);
+const award=answer=>rewardTier({answer,score:answer.points});
+for(const {answers:[lead]} of credits) assert.equal(award(lead),"classic",lead.title+" is the lead act");
+const dooWop=credits.find(q=>q.prompt.includes("Doo Wop (That Thing)"));
+assert.equal(dooWop.answers.length,1);
+assert.equal(dooWop.answers[0].title,"Lauryn Hill");
+assert.equal(dooWop.answers[0].points,27);
+assert.ok(dooWop.answers[0].aliases.includes("Ms. Lauryn Hill"));
+assert.ok(Math.max(...shadowFrames(award(dooWop.answers[0])).map(k=>k.opacity))<.2);
+const regulate=credits.find(q=>q.prompt.includes("Regulate"));
+assert.equal(award(regulate.answers.find(a=>a.title==="Nate Dogg")),"classic");
+const cream=credits.find(q=>q.prompt.includes("C.R.E.A.M."));
+assert.equal(award(cream.answers.find(a=>a.title==="Raekwon")),"solid");
+assert.equal(award(cream.answers.find(a=>a.title==="Buddha Monk")),"dusty");
+console.log("Track-credit leads are classic, with rarity reserved for specifically curated credits.");

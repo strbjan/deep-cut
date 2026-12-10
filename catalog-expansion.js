@@ -163,7 +163,7 @@ const prompt = (id,family,open,kind,de,en,base,online)=>({
  id,family,open,
  category:en[0],prompt:en[1],detail:de[2],hint:de[3],placeholder:kind==="act"?"Name eingeben …":kind==="track"?"Songtitel eingeben …":"Albumtitel eingeben …",
  copy:{de:{category:de[0],prompt:de[1],detail:de[2],hint:de[3]},en:{category:en[0],prompt:en[1],detail:en[2],hint:en[3],placeholder:kind==="act"?"Enter a name …":kind==="track"?"Enter a song title …":"Enter an album title …"}},
- answers:base.map((a,i)=>({...a,points:base.length===1?68:Math.min(96,24+Math.round(i*72/(base.length-1)))})),
+ answers:base.map((a,i)=>({...a,points:a.points ?? (base.length===1?68:Math.min(96,24+Math.round(i*72/(base.length-1))))})),
  ...(online?{catalogLookup:online}:{})
 });
 const standard=["Der Titel des Originalalbums reicht. Reissues zählen nicht.","Use the original release, not a reissue. The title is enough."];
@@ -185,13 +185,25 @@ const discographyQuestions=discographies.map(([act,aliases,items])=>{
  ["DISCOGRAPHY",`Name a studio album by ${act}.`,"Studio albums under this name or an official alias count. Joint albums credited to multiple acts do not.",`At least one album came out in ${records[0].year}. Eras in the catalog: ${years}.`],
  records,{artist:[act,...split(aliases)]});
 });
+// Credit order is not a rarity scale: lead acts are obvious even on solo songs.
+const performerPoints = {
+ "Nuthin' but a \"G\" Thang": {"Snoop Dogg": 36},
+ "California Love": {"Dr. Dre": 36, "Roger Troutman": 58},
+ "C.R.E.A.M.": {"Method Man": 60, "Raekwon": 60, "Inspectah Deck": 60, "Buddha Monk": 90},
+ "Still D.R.E.": {"Snoop Dogg": 36},
+ "Gold Digger": {"Jamie Foxx": 36},
+ "Walk This Way": {"Aerosmith": 36},
+ "Changes": {"Talent": 74},
+ "Regulate": {"Nate Dogg": 36},
+ "Scenario": {"Leaders of the New School": 58},
+};
 const tracks=trackCredits.map(([title,credits,year,aliases],i)=>{
  // The first listed act is the lead; the others perform on the specified recording.
  const performers=split(credits);
  return prompt("catalog-track-credit-"+slug(title),"track-credit",i<37,"act",
  ["SONGS · CREDITS",`Wer ist auf „${title}“ zu hören?`,`Nenne einen Rap- oder Gesangs-Act der Originalversion (${year}); Produzenten ohne hörbaren Beitrag zählen nicht.`,`Der gesuchte Name beginnt zum Beispiel mit „${performers[0].slice(0,1)}“.`],
  ["SONGS · CREDITS",`Who performs on “${title}”?`,`Name a credited rapper or singer on the original recording (${year}), not a producer who doesn’t perform on it.`,`One performer’s name starts with “${performers[0].slice(0,1)}”.`],
- performers.map(p=>actAnswer(p,title,year)));
+ performers.map((p,index)=>({...actAnswer(p,title,year),points:index===0?27:(performerPoints[title]?.[p]??48)})));
 });
 const duoTitles = [
  ["Kendrick Lamar","To Pimp a Butterfly","DAMN."],
