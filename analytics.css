@@ -1,0 +1,14 @@
+/* Only affects the owner-only menu and its expanded state. */
+.deepcut-admin{position:relative;font-size:.84rem;color:var(--muted);white-space:nowrap;z-index:5}
+.deepcut-admin summary{cursor:pointer;padding:.36rem .44rem;border:1px solid #416577;border-radius:4px;line-height:1.25;color:var(--ink)}
+.deepcut-admin summary:hover,.deepcut-admin[open] summary{color:var(--lime);border-color:var(--lime)}
+.deepcut-admin a{display:block;position:absolute;inset:auto 0 auto auto;top:calc(100% + .35rem);min-width:max-content;padding:.6rem .8rem;border:1px solid #416577;border-radius:5px;background:#061829;box-shadow:0 10px 24px #020a16aa;color:var(--lime);text-decoration:none}
+.deepcut-admin:not([open]) a{display:none}
+.deepcut-admin a:hover{text-decoration:underline}
+.top:has(.deepcut-admin:not([hidden])){position:relative;z-index:5}
+@media(max-width:730px){.top:has(.deepcut-admin:not([hidden])){flex-wrap:wrap;row-gap:0;padding-block:5px}.top-end:has(.deepcut-admin:not([hidden])){margin-left:auto;max-width:100%;flex-wrap:wrap;justify-content:flex-end;row-gap:4px}}
+/* Visitor-visible, language-aware disclosure; unrelated game storage unchanged. */
+.analytics-disclosure{max-width:23rem}
+.analytics-disclosure summary{cursor:pointer;text-decoration:underline;text-underline-offset:2px;font:inherit}
+.analytics-disclosure p{max-width:43ch;margin:.4rem 0;font:normal .76rem/1.45 system-ui,sans-serif;letter-spacing:0}
+html[lang=de] .analytics-disclosure [lang=en],html[lang=en] .analytics-disclosure [lang=de]{display:none}
