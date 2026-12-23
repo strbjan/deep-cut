@@ -7,6 +7,8 @@
 <meta name="description" content="Sechs oder zehn Hip-Hop-Prompts. Je seltener dein gültiger Pick, desto mehr Punkte.">
 <link rel="icon" href="mark.svg"><link rel="preload" as="image" href="ocean-pixel.webp" type="image/webp"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="depth-travel.css"><link rel="stylesheet" href="pixel-ocean.css?v=9a111ca056">
 <script type="module" src="game.js?v=3fc851ab7d"></script>
+<script type="module" src="analytics.js?v=1"></script>
+<link rel="stylesheet" href="analytics.css?v=1">
 </head>
 <body>
 <header class="wrap top">
@@ -20,6 +22,10 @@
     </fieldset>
     <button type="button" class="link-button sound-toggle" id="sound" disabled aria-pressed="false" data-aria-copy="sound"><span data-copy="sound">Beat</span><small class="beat-off" aria-hidden="true" data-copy="soundOff">aus</small><small class="beat-on" aria-hidden="true" data-copy="soundOn">an</small><small class="beat-pending" aria-hidden="true" data-copy="soundReady">bereit</small></button>
     <button type="button" class="link-button" id="rules-open" data-copy="rules">Spielregeln</button>
+    <details id="deepcut-admin" class="deepcut-admin" hidden>
+      <summary>Admin</summary>
+      <a href="https://vinyl.jnstbr.com/admin/analytics" referrerpolicy="no-referrer">Analytics ↗</a>
+    </details>
   </div>
 </header>
 <main class="mission">
@@ -111,7 +117,14 @@
     </div>
   </div>
 </main>
-<footer class="wrap foot"><span data-copy="footBrand">DEEP CUT / HIP-HOP UNTER WASSER</span><span data-copy="footNote">Kuratierte Seltenheit · Online-Abgleich je nach Frage</span></footer>
+<footer class="wrap foot">
+  <span data-copy="footBrand">DEEP CUT / HIP-HOP UNTER WASSER</span><span data-copy="footNote">Kuratierte Seltenheit · Online-Abgleich je nach Frage</span>
+  <details class="analytics-disclosure">
+    <summary><span lang="de">Seitenstatistik</span><span lang="en">Page statistics</span></summary>
+    <p lang="de">Aggregierte Seitenaufrufe, Geräteklassen und Herkunftskategorien. Für diese Statistik werden keine Cookies, Kennungen oder vollständigen URLs erfasst. Do Not Track (DNT) und Global Privacy Control (GPC) werden beachtet.</p>
+    <p lang="en">Aggregated page views, device classes and source categories. No cookies, identifiers or full URLs are collected for these statistics. Do Not Track (DNT) and Global Privacy Control (GPC) are respected.</p>
+  </details>
+</footer>
 <dialog id="rules" aria-labelledby="rules-title">
   <form method="dialog" class="dialog-wrap">
     <button class="close" data-aria-copy="closeRules" aria-label="Spielregeln schließen">×</button>
